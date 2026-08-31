@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "BPPV_PC_TYPICAL",
+    "family": "bppv",
+    "hx_positional_trigger": "yes",
+    "dh_torsional_upbeating_nystagmus": "yes",
+    "positional_nystagmus_latency_present": "yes",
+    "positional_nystagmus_duration_less_than_60s": "yes"
+  },
+  {
+    "case_id": "BPPV_SUBJECTIVE",
+    "family": "bppv",
+    "hx_positional_trigger": "yes",
+    "positional_vertigo_without_visible_nystagmus": "yes"
+  },
+  {
+    "case_id": "MD_DEFINITE",
+    "family": "md_hydrops",
+    "hx_two_or_more_vertigo_episodes": "yes",
+    "hx_spontaneous_vertigo": "yes",
+    "hx_attack_duration_20min_to_12h": "yes",
+    "hx_attack_duration_20min_to_24h": "yes",
+    "hx_fluctuating_hearing_loss": "yes",
+    "hx_tinnitus_affected_ear": "yes",
+    "hx_aural_fullness_affected_ear": "yes",
+    "hx_aural_symptom_temporal_relation_to_vertigo": "yes",
+    "audiometry_low_mid_freq_snhl_affected_ear": "yes",
+    "audiometry_fluctuating_thresholds": "yes"
+  },
+  {
+    "case_id": "MD_EARLY_PROBABLE",
+    "family": "md_hydrops",
+    "hx_two_or_more_vertigo_episodes": "yes",
+    "hx_spontaneous_vertigo": "yes",
+    "hx_attack_duration_20min_to_24h": "yes",
+    "hx_tinnitus_affected_ear": "yes",
+    "hx_aural_fullness_affected_ear": "yes",
+    "hx_attack_duration_20min_to_12h": "no"
+  }
+]

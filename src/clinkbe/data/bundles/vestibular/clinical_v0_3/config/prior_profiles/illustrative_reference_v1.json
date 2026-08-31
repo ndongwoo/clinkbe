@@ -1,0 +1,39 @@
+{
+  "profile_id": "illustrative_reference_v1",
+  "version": "1.0.0",
+  "clinical_calibration": false,
+  "intended_use": [
+    "deterministic_examples",
+    "software_regression_testing"
+  ],
+  "not_intended_use": [
+    "clinical_prevalence_estimation",
+    "clinical_probability_calibration",
+    "deployment_without_local_recalibration"
+  ],
+  "description": "Non-clinical reference root-state distributions for deterministic examples and regression tests. They are engineering assumptions, not prevalence estimates.",
+  "families": {
+    "bppv": {
+      "root_node": "bppv_family_state",
+      "reference_state": "none",
+      "state_probabilities": {
+        "none": 0.7,
+        "pc_bppv": 0.1,
+        "hc_bppv": 0.1,
+        "subjective_possible_bppv": 0.08,
+        "multi_canal_or_uncertain_bppv": 0.02
+      }
+    },
+    "md_hydrops": {
+      "root_node": "md_spectrum_family_state",
+      "reference_state": "none",
+      "state_probabilities": {
+        "none": 0.6,
+        "definite_meniere_disease": 0.1,
+        "early_probable_meniere_spectrum": 0.1,
+        "cochlear_hydrops_auditory_only": 0.1,
+        "recurrent_low_tone_snhl": 0.1
+      }
+    }
+  }
+}

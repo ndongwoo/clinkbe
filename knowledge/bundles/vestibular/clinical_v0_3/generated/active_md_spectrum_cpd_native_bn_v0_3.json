@@ -1,0 +1,1701 @@
+{
+  "family_id": "md_hydrops",
+  "family": "md_hydrops",
+  "cpd_design_id": "active_md_hydrops_cpd_native_bn_v0_3",
+  "clinical_version": "0.3.0",
+  "artifact_role": "generated_runtime",
+  "source_spec_dir": "knowledge/bundles/vestibular/clinical_v0_3/families/md_hydrops",
+  "source_policy": "clinkbe_bppv_md_focused_policy",
+  "graph": {
+    "nodes": [
+      {
+        "id": "md_spectrum_family_state",
+        "node_type": "family_state",
+        "states": [
+          "none",
+          "definite_meniere_disease",
+          "early_probable_meniere_spectrum",
+          "cochlear_hydrops_auditory_only",
+          "recurrent_low_tone_snhl"
+        ]
+      },
+      {
+        "id": "latent_md_vestibular_attack_phenotype",
+        "node_type": "latent_node",
+        "states": [
+          "present",
+          "absent"
+        ]
+      },
+      {
+        "id": "latent_md_definite_duration_phenotype",
+        "node_type": "latent_node",
+        "states": [
+          "present",
+          "absent"
+        ]
+      },
+      {
+        "id": "latent_md_probable_duration_phenotype",
+        "node_type": "latent_node",
+        "states": [
+          "present",
+          "absent"
+        ]
+      },
+      {
+        "id": "latent_md_unilateral_fluctuating_aural_phenotype",
+        "node_type": "latent_node",
+        "states": [
+          "present",
+          "absent"
+        ]
+      },
+      {
+        "id": "latent_md_low_tone_audiometric_phenotype",
+        "node_type": "latent_node",
+        "states": [
+          "present",
+          "absent"
+        ]
+      },
+      {
+        "id": "latent_md_audiovestibular_coupling_phenotype",
+        "node_type": "latent_node",
+        "states": [
+          "present",
+          "absent"
+        ]
+      },
+      {
+        "id": "latent_md_supportive_hydrops_lab_phenotype",
+        "node_type": "latent_node",
+        "states": [
+          "present",
+          "absent"
+        ]
+      },
+      {
+        "id": "latent_md_caloric_vhit_dissociation_phenotype",
+        "node_type": "latent_node",
+        "states": [
+          "present",
+          "absent"
+        ]
+      },
+      {
+        "id": "latent_md_auditory_only_hydropic_phenotype",
+        "node_type": "latent_node",
+        "states": [
+          "present",
+          "absent"
+        ]
+      },
+      {
+        "id": "latent_md_recurrent_low_tone_snhl_phenotype",
+        "node_type": "latent_node",
+        "states": [
+          "present",
+          "absent"
+        ]
+      },
+      {
+        "id": "md_episodic_vertigo_core",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "md_definite_duration_pattern",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "md_probable_duration_pattern",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "unilateral_fluctuating_aural_symptom_pattern",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "low_mid_frequency_snhl_audiometry_pattern",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "meniere_spectrum_auditory_episodic_syndrome_pattern",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "supportive_md_hydrops_test_pattern",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "caloric_vhit_dissociation_pattern",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "auditory_only_fluctuating_low_frequency_snhl_without_episodic_vertigo_pattern",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "recurrent_fluctuating_low_tone_snhl_without_episodic_vertigo_pattern",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "hx_two_or_more_vertigo_episodes",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "hx_spontaneous_vertigo",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "hx_attack_duration_20min_to_12h",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "hx_attack_duration_20min_to_24h",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "hx_fluctuating_hearing_loss",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "hx_tinnitus_affected_ear",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "hx_aural_fullness_affected_ear",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "hx_aural_symptom_temporal_relation_to_vertigo",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "audiometry_low_mid_freq_snhl_affected_ear",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "audiometry_fluctuating_thresholds",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "vhit_caloric_dissociation_md_like",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "vemp_abnormality",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "ecochg_abnormality",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      {
+        "id": "delayed_gad_mri_eh_ple",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      }
+    ],
+    "cpds": [
+      {
+        "id": "cpd_md_spectrum_family_state_root",
+        "node": "md_spectrum_family_state",
+        "parents": [],
+        "probability_rows": [
+          {
+            "when": {},
+            "probabilities": {
+              "none": 0.6,
+              "definite_meniere_disease": 0.1,
+              "early_probable_meniere_spectrum": 0.1,
+              "cochlear_hydrops_auditory_only": 0.1,
+              "recurrent_low_tone_snhl": 0.1
+            }
+          }
+        ],
+        "prior_role": "illustrative_reference_only",
+        "prior_profile_id": "illustrative_reference_v1",
+        "clinical_calibration": false
+      },
+      {
+        "id": "cpd_md_spectrum_family_state_to_latent_md_vestibular_attack_phenotype",
+        "node": "latent_md_vestibular_attack_phenotype",
+        "parents": [
+          "md_spectrum_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_spectrum_family_state": "none"
+            },
+            "probabilities": {
+              "present": 0.01,
+              "absent": 0.99
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "definite_meniere_disease"
+            },
+            "probabilities": {
+              "present": 0.98,
+              "absent": 0.02
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "early_probable_meniere_spectrum"
+            },
+            "probabilities": {
+              "present": 0.96,
+              "absent": 0.04
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "cochlear_hydrops_auditory_only"
+            },
+            "probabilities": {
+              "present": 0.02,
+              "absent": 0.98
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "recurrent_low_tone_snhl"
+            },
+            "probabilities": {
+              "present": 0.02,
+              "absent": 0.98
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_spectrum_family_state_to_latent_md_definite_duration_phenotype",
+        "node": "latent_md_definite_duration_phenotype",
+        "parents": [
+          "md_spectrum_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_spectrum_family_state": "none"
+            },
+            "probabilities": {
+              "present": 0.01,
+              "absent": 0.99
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "definite_meniere_disease"
+            },
+            "probabilities": {
+              "present": 0.97,
+              "absent": 0.03
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "early_probable_meniere_spectrum"
+            },
+            "probabilities": {
+              "present": 0.18,
+              "absent": 0.82
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "cochlear_hydrops_auditory_only"
+            },
+            "probabilities": {
+              "present": 0.01,
+              "absent": 0.99
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "recurrent_low_tone_snhl"
+            },
+            "probabilities": {
+              "present": 0.01,
+              "absent": 0.99
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_spectrum_family_state_to_latent_md_probable_duration_phenotype",
+        "node": "latent_md_probable_duration_phenotype",
+        "parents": [
+          "md_spectrum_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_spectrum_family_state": "none"
+            },
+            "probabilities": {
+              "present": 0.03,
+              "absent": 0.97
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "definite_meniere_disease"
+            },
+            "probabilities": {
+              "present": 0.88,
+              "absent": 0.12
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "early_probable_meniere_spectrum"
+            },
+            "probabilities": {
+              "present": 0.92,
+              "absent": 0.08
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "cochlear_hydrops_auditory_only"
+            },
+            "probabilities": {
+              "present": 0.03,
+              "absent": 0.97
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "recurrent_low_tone_snhl"
+            },
+            "probabilities": {
+              "present": 0.03,
+              "absent": 0.97
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_spectrum_family_state_to_latent_md_unilateral_fluctuating_aural_phenotype",
+        "node": "latent_md_unilateral_fluctuating_aural_phenotype",
+        "parents": [
+          "md_spectrum_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_spectrum_family_state": "none"
+            },
+            "probabilities": {
+              "present": 0.06,
+              "absent": 0.94
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "definite_meniere_disease"
+            },
+            "probabilities": {
+              "present": 0.96,
+              "absent": 0.04
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "early_probable_meniere_spectrum"
+            },
+            "probabilities": {
+              "present": 0.88,
+              "absent": 0.12
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "cochlear_hydrops_auditory_only"
+            },
+            "probabilities": {
+              "present": 0.9,
+              "absent": 0.1
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "recurrent_low_tone_snhl"
+            },
+            "probabilities": {
+              "present": 0.18,
+              "absent": 0.82
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_spectrum_family_state_to_latent_md_low_tone_audiometric_phenotype",
+        "node": "latent_md_low_tone_audiometric_phenotype",
+        "parents": [
+          "md_spectrum_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_spectrum_family_state": "none"
+            },
+            "probabilities": {
+              "present": 0.04,
+              "absent": 0.96
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "definite_meniere_disease"
+            },
+            "probabilities": {
+              "present": 0.92,
+              "absent": 0.08
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "early_probable_meniere_spectrum"
+            },
+            "probabilities": {
+              "present": 0.45,
+              "absent": 0.55
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "cochlear_hydrops_auditory_only"
+            },
+            "probabilities": {
+              "present": 0.96,
+              "absent": 0.04
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "recurrent_low_tone_snhl"
+            },
+            "probabilities": {
+              "present": 0.96,
+              "absent": 0.04
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_spectrum_family_state_to_latent_md_audiovestibular_coupling_phenotype",
+        "node": "latent_md_audiovestibular_coupling_phenotype",
+        "parents": [
+          "md_spectrum_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_spectrum_family_state": "none"
+            },
+            "probabilities": {
+              "present": 0.01,
+              "absent": 0.99
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "definite_meniere_disease"
+            },
+            "probabilities": {
+              "present": 0.99,
+              "absent": 0.01
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "early_probable_meniere_spectrum"
+            },
+            "probabilities": {
+              "present": 0.3,
+              "absent": 0.7
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "cochlear_hydrops_auditory_only"
+            },
+            "probabilities": {
+              "present": 0.03,
+              "absent": 0.97
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "recurrent_low_tone_snhl"
+            },
+            "probabilities": {
+              "present": 0.03,
+              "absent": 0.97
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_spectrum_family_state_to_latent_md_supportive_hydrops_lab_phenotype",
+        "node": "latent_md_supportive_hydrops_lab_phenotype",
+        "parents": [
+          "md_spectrum_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_spectrum_family_state": "none"
+            },
+            "probabilities": {
+              "present": 0.005,
+              "absent": 0.995
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "definite_meniere_disease"
+            },
+            "probabilities": {
+              "present": 0.985,
+              "absent": 0.015
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "early_probable_meniere_spectrum"
+            },
+            "probabilities": {
+              "present": 0.08,
+              "absent": 0.92
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "cochlear_hydrops_auditory_only"
+            },
+            "probabilities": {
+              "present": 0.12,
+              "absent": 0.88
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "recurrent_low_tone_snhl"
+            },
+            "probabilities": {
+              "present": 0.02,
+              "absent": 0.98
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_spectrum_family_state_to_latent_md_caloric_vhit_dissociation_phenotype",
+        "node": "latent_md_caloric_vhit_dissociation_phenotype",
+        "parents": [
+          "md_spectrum_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_spectrum_family_state": "none"
+            },
+            "probabilities": {
+              "present": 0.005,
+              "absent": 0.995
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "definite_meniere_disease"
+            },
+            "probabilities": {
+              "present": 0.985,
+              "absent": 0.015
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "early_probable_meniere_spectrum"
+            },
+            "probabilities": {
+              "present": 0.03,
+              "absent": 0.97
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "cochlear_hydrops_auditory_only"
+            },
+            "probabilities": {
+              "present": 0.005,
+              "absent": 0.995
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "recurrent_low_tone_snhl"
+            },
+            "probabilities": {
+              "present": 0.005,
+              "absent": 0.995
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_spectrum_family_state_to_latent_md_auditory_only_hydropic_phenotype",
+        "node": "latent_md_auditory_only_hydropic_phenotype",
+        "parents": [
+          "md_spectrum_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_spectrum_family_state": "none"
+            },
+            "probabilities": {
+              "present": 0.02,
+              "absent": 0.98
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "definite_meniere_disease"
+            },
+            "probabilities": {
+              "present": 0.08,
+              "absent": 0.92
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "early_probable_meniere_spectrum"
+            },
+            "probabilities": {
+              "present": 0.15,
+              "absent": 0.85
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "cochlear_hydrops_auditory_only"
+            },
+            "probabilities": {
+              "present": 0.96,
+              "absent": 0.04
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "recurrent_low_tone_snhl"
+            },
+            "probabilities": {
+              "present": 0.35,
+              "absent": 0.65
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_spectrum_family_state_to_latent_md_recurrent_low_tone_snhl_phenotype",
+        "node": "latent_md_recurrent_low_tone_snhl_phenotype",
+        "parents": [
+          "md_spectrum_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_spectrum_family_state": "none"
+            },
+            "probabilities": {
+              "present": 0.03,
+              "absent": 0.97
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "definite_meniere_disease"
+            },
+            "probabilities": {
+              "present": 0.08,
+              "absent": 0.92
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "early_probable_meniere_spectrum"
+            },
+            "probabilities": {
+              "present": 0.1,
+              "absent": 0.9
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "cochlear_hydrops_auditory_only"
+            },
+            "probabilities": {
+              "present": 0.38,
+              "absent": 0.62
+            }
+          },
+          {
+            "when": {
+              "md_spectrum_family_state": "recurrent_low_tone_snhl"
+            },
+            "probabilities": {
+              "present": 0.96,
+              "absent": 0.04
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_md_vestibular_attack_phenotype_to_md_episodic_vertigo_core",
+        "node": "md_episodic_vertigo_core",
+        "parents": [
+          "latent_md_vestibular_attack_phenotype"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_md_vestibular_attack_phenotype": "present"
+            },
+            "probabilities": {
+              "yes": 0.8,
+              "no": 0.2
+            }
+          },
+          {
+            "when": {
+              "latent_md_vestibular_attack_phenotype": "absent"
+            },
+            "probabilities": {
+              "yes": 0.18,
+              "no": 0.82
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_md_definite_duration_phenotype_to_md_definite_duration_pattern",
+        "node": "md_definite_duration_pattern",
+        "parents": [
+          "latent_md_definite_duration_phenotype"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_md_definite_duration_phenotype": "present"
+            },
+            "probabilities": {
+              "yes": 0.88,
+              "no": 0.12
+            }
+          },
+          {
+            "when": {
+              "latent_md_definite_duration_phenotype": "absent"
+            },
+            "probabilities": {
+              "yes": 0.12,
+              "no": 0.88
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_md_probable_duration_phenotype_to_md_probable_duration_pattern",
+        "node": "md_probable_duration_pattern",
+        "parents": [
+          "latent_md_probable_duration_phenotype"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_md_probable_duration_phenotype": "present"
+            },
+            "probabilities": {
+              "yes": 0.82,
+              "no": 0.18
+            }
+          },
+          {
+            "when": {
+              "latent_md_probable_duration_phenotype": "absent"
+            },
+            "probabilities": {
+              "yes": 0.18,
+              "no": 0.82
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_md_unilateral_fluctuating_aural_phenotype_to_unilateral_fluctuating_aural_symptom_pattern",
+        "node": "unilateral_fluctuating_aural_symptom_pattern",
+        "parents": [
+          "latent_md_unilateral_fluctuating_aural_phenotype"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_md_unilateral_fluctuating_aural_phenotype": "present"
+            },
+            "probabilities": {
+              "yes": 0.72,
+              "no": 0.28
+            }
+          },
+          {
+            "when": {
+              "latent_md_unilateral_fluctuating_aural_phenotype": "absent"
+            },
+            "probabilities": {
+              "yes": 0.21,
+              "no": 0.79
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_md_low_tone_audiometric_phenotype_to_low_mid_frequency_snhl_audiometry_pattern",
+        "node": "low_mid_frequency_snhl_audiometry_pattern",
+        "parents": [
+          "latent_md_low_tone_audiometric_phenotype"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_md_low_tone_audiometric_phenotype": "present"
+            },
+            "probabilities": {
+              "yes": 0.79,
+              "no": 0.21
+            }
+          },
+          {
+            "when": {
+              "latent_md_low_tone_audiometric_phenotype": "absent"
+            },
+            "probabilities": {
+              "yes": 0.11,
+              "no": 0.89
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_md_audiovestibular_coupling_phenotype_to_meniere_spectrum_auditory_episodic_syndrome_pattern",
+        "node": "meniere_spectrum_auditory_episodic_syndrome_pattern",
+        "parents": [
+          "latent_md_audiovestibular_coupling_phenotype"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_md_audiovestibular_coupling_phenotype": "present"
+            },
+            "probabilities": {
+              "yes": 0.68,
+              "no": 0.32
+            }
+          },
+          {
+            "when": {
+              "latent_md_audiovestibular_coupling_phenotype": "absent"
+            },
+            "probabilities": {
+              "yes": 0.13,
+              "no": 0.87
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_md_supportive_hydrops_lab_phenotype_to_supportive_md_hydrops_test_pattern",
+        "node": "supportive_md_hydrops_test_pattern",
+        "parents": [
+          "latent_md_supportive_hydrops_lab_phenotype"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_md_supportive_hydrops_lab_phenotype": "present"
+            },
+            "probabilities": {
+              "yes": 0.88,
+              "no": 0.12
+            }
+          },
+          {
+            "when": {
+              "latent_md_supportive_hydrops_lab_phenotype": "absent"
+            },
+            "probabilities": {
+              "yes": 0.03,
+              "no": 0.97
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_md_caloric_vhit_dissociation_phenotype_to_caloric_vhit_dissociation_pattern",
+        "node": "caloric_vhit_dissociation_pattern",
+        "parents": [
+          "latent_md_caloric_vhit_dissociation_phenotype"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_md_caloric_vhit_dissociation_phenotype": "present"
+            },
+            "probabilities": {
+              "yes": 0.88,
+              "no": 0.12
+            }
+          },
+          {
+            "when": {
+              "latent_md_caloric_vhit_dissociation_phenotype": "absent"
+            },
+            "probabilities": {
+              "yes": 0.03,
+              "no": 0.97
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_md_auditory_only_hydropic_phenotype_to_auditory_only_fluctuating_low_frequency_snhl_without_episodic_vertigo_pattern",
+        "node": "auditory_only_fluctuating_low_frequency_snhl_without_episodic_vertigo_pattern",
+        "parents": [
+          "latent_md_auditory_only_hydropic_phenotype"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_md_auditory_only_hydropic_phenotype": "present"
+            },
+            "probabilities": {
+              "yes": 0.75,
+              "no": 0.25
+            }
+          },
+          {
+            "when": {
+              "latent_md_auditory_only_hydropic_phenotype": "absent"
+            },
+            "probabilities": {
+              "yes": 0.1,
+              "no": 0.9
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_md_recurrent_low_tone_snhl_phenotype_to_recurrent_fluctuating_low_tone_snhl_without_episodic_vertigo_pattern",
+        "node": "recurrent_fluctuating_low_tone_snhl_without_episodic_vertigo_pattern",
+        "parents": [
+          "latent_md_recurrent_low_tone_snhl_phenotype"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_md_recurrent_low_tone_snhl_phenotype": "present"
+            },
+            "probabilities": {
+              "yes": 0.73,
+              "no": 0.27
+            }
+          },
+          {
+            "when": {
+              "latent_md_recurrent_low_tone_snhl_phenotype": "absent"
+            },
+            "probabilities": {
+              "yes": 0.14,
+              "no": 0.86
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_episodic_vertigo_core_to_hx_two_or_more_vertigo_episodes",
+        "node": "hx_two_or_more_vertigo_episodes",
+        "parents": [
+          "md_episodic_vertigo_core"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_episodic_vertigo_core": "yes"
+            },
+            "probabilities": {
+              "yes": 0.93,
+              "no": 0.04,
+              "unknown": 0.03
+            }
+          },
+          {
+            "when": {
+              "md_episodic_vertigo_core": "no"
+            },
+            "probabilities": {
+              "yes": 0.18,
+              "no": 0.74,
+              "unknown": 0.08
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_episodic_vertigo_core_to_hx_spontaneous_vertigo",
+        "node": "hx_spontaneous_vertigo",
+        "parents": [
+          "md_episodic_vertigo_core"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_episodic_vertigo_core": "yes"
+            },
+            "probabilities": {
+              "yes": 0.9,
+              "no": 0.06,
+              "unknown": 0.04
+            }
+          },
+          {
+            "when": {
+              "md_episodic_vertigo_core": "no"
+            },
+            "probabilities": {
+              "yes": 0.12,
+              "no": 0.8,
+              "unknown": 0.08
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_definite_duration_pattern_to_hx_attack_duration_20min_to_12h",
+        "node": "hx_attack_duration_20min_to_12h",
+        "parents": [
+          "md_definite_duration_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_definite_duration_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.92,
+              "no": 0.04,
+              "unknown": 0.04
+            }
+          },
+          {
+            "when": {
+              "md_definite_duration_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.1,
+              "no": 0.82,
+              "unknown": 0.08
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_md_probable_duration_pattern_to_hx_attack_duration_20min_to_24h",
+        "node": "hx_attack_duration_20min_to_24h",
+        "parents": [
+          "md_probable_duration_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "md_probable_duration_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.9,
+              "no": 0.06,
+              "unknown": 0.04
+            }
+          },
+          {
+            "when": {
+              "md_probable_duration_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.12,
+              "no": 0.8,
+              "unknown": 0.08
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_unilateral_fluctuating_aural_symptom_pattern_to_hx_fluctuating_hearing_loss",
+        "node": "hx_fluctuating_hearing_loss",
+        "parents": [
+          "unilateral_fluctuating_aural_symptom_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "unilateral_fluctuating_aural_symptom_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.74,
+              "no": 0.19,
+              "unknown": 0.07
+            }
+          },
+          {
+            "when": {
+              "unilateral_fluctuating_aural_symptom_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.16,
+              "no": 0.74,
+              "unknown": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_unilateral_fluctuating_aural_symptom_pattern_to_hx_tinnitus_affected_ear",
+        "node": "hx_tinnitus_affected_ear",
+        "parents": [
+          "unilateral_fluctuating_aural_symptom_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "unilateral_fluctuating_aural_symptom_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.62,
+              "no": 0.3,
+              "unknown": 0.08
+            }
+          },
+          {
+            "when": {
+              "unilateral_fluctuating_aural_symptom_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.2,
+              "no": 0.7,
+              "unknown": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_unilateral_fluctuating_aural_symptom_pattern_to_hx_aural_fullness_affected_ear",
+        "node": "hx_aural_fullness_affected_ear",
+        "parents": [
+          "unilateral_fluctuating_aural_symptom_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "unilateral_fluctuating_aural_symptom_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.62,
+              "no": 0.3,
+              "unknown": 0.08
+            }
+          },
+          {
+            "when": {
+              "unilateral_fluctuating_aural_symptom_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.2,
+              "no": 0.7,
+              "unknown": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_unilateral_fluctuating_aural_symptom_pattern_to_hx_aural_symptom_temporal_relation_to_vertigo",
+        "node": "hx_aural_symptom_temporal_relation_to_vertigo",
+        "parents": [
+          "unilateral_fluctuating_aural_symptom_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "unilateral_fluctuating_aural_symptom_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.7,
+              "no": 0.2,
+              "unknown": 0.1
+            }
+          },
+          {
+            "when": {
+              "unilateral_fluctuating_aural_symptom_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.14,
+              "no": 0.74,
+              "unknown": 0.12
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_low_mid_frequency_snhl_audiometry_pattern_to_audiometry_low_mid_freq_snhl_affected_ear",
+        "node": "audiometry_low_mid_freq_snhl_affected_ear",
+        "parents": [
+          "low_mid_frequency_snhl_audiometry_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "low_mid_frequency_snhl_audiometry_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.88,
+              "no": 0.08,
+              "unknown": 0.04
+            }
+          },
+          {
+            "when": {
+              "low_mid_frequency_snhl_audiometry_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.1,
+              "no": 0.82,
+              "unknown": 0.08
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_low_mid_frequency_snhl_audiometry_pattern_to_audiometry_fluctuating_thresholds",
+        "node": "audiometry_fluctuating_thresholds",
+        "parents": [
+          "low_mid_frequency_snhl_audiometry_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "low_mid_frequency_snhl_audiometry_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.7,
+              "no": 0.22,
+              "unknown": 0.08
+            }
+          },
+          {
+            "when": {
+              "low_mid_frequency_snhl_audiometry_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.14,
+              "no": 0.76,
+              "unknown": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_caloric_vhit_dissociation_pattern_to_vhit_caloric_dissociation_md_like",
+        "node": "vhit_caloric_dissociation_md_like",
+        "parents": [
+          "caloric_vhit_dissociation_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "caloric_vhit_dissociation_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.92,
+              "no": 0.03,
+              "unknown": 0.05
+            }
+          },
+          {
+            "when": {
+              "caloric_vhit_dissociation_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.02,
+              "no": 0.86,
+              "unknown": 0.12
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_supportive_md_hydrops_test_pattern_to_vemp_abnormality",
+        "node": "vemp_abnormality",
+        "parents": [
+          "supportive_md_hydrops_test_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "supportive_md_hydrops_test_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.8,
+              "no": 0.1,
+              "unknown": 0.1
+            }
+          },
+          {
+            "when": {
+              "supportive_md_hydrops_test_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.03,
+              "no": 0.77,
+              "unknown": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_supportive_md_hydrops_test_pattern_to_ecochg_abnormality",
+        "node": "ecochg_abnormality",
+        "parents": [
+          "supportive_md_hydrops_test_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "supportive_md_hydrops_test_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.8,
+              "no": 0.1,
+              "unknown": 0.1
+            }
+          },
+          {
+            "when": {
+              "supportive_md_hydrops_test_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.03,
+              "no": 0.77,
+              "unknown": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_supportive_md_hydrops_test_pattern_to_delayed_gad_mri_eh_ple",
+        "node": "delayed_gad_mri_eh_ple",
+        "parents": [
+          "supportive_md_hydrops_test_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "supportive_md_hydrops_test_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 0.88,
+              "no": 0.05,
+              "unknown": 0.07
+            }
+          },
+          {
+            "when": {
+              "supportive_md_hydrops_test_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.02,
+              "no": 0.78,
+              "unknown": 0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "observed_evidence_nodes": [
+    "hx_two_or_more_vertigo_episodes",
+    "hx_spontaneous_vertigo",
+    "hx_attack_duration_20min_to_12h",
+    "hx_attack_duration_20min_to_24h",
+    "hx_fluctuating_hearing_loss",
+    "hx_tinnitus_affected_ear",
+    "hx_aural_fullness_affected_ear",
+    "hx_aural_symptom_temporal_relation_to_vertigo",
+    "audiometry_low_mid_freq_snhl_affected_ear",
+    "audiometry_fluctuating_thresholds",
+    "vhit_caloric_dissociation_md_like",
+    "vemp_abnormality",
+    "ecochg_abnormality",
+    "delayed_gad_mri_eh_ple"
+  ],
+  "evidence_suppression_rules": [
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "md_episodic_vertigo_core",
+      "specific_nodes": [
+        "hx_two_or_more_vertigo_episodes",
+        "hx_spontaneous_vertigo"
+      ],
+      "reason": "specific_md_episodic_vertigo_observations_supersede_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "md_definite_duration_pattern",
+      "specific_nodes": [
+        "hx_attack_duration_20min_to_12h"
+      ],
+      "reason": "specific_definite_duration_observation_supersedes_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "md_probable_duration_pattern",
+      "specific_nodes": [
+        "hx_attack_duration_20min_to_24h"
+      ],
+      "reason": "specific_probable_duration_observation_supersedes_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "unilateral_fluctuating_aural_symptom_pattern",
+      "specific_nodes": [
+        "hx_fluctuating_hearing_loss",
+        "hx_tinnitus_affected_ear",
+        "hx_aural_fullness_affected_ear",
+        "hx_aural_symptom_temporal_relation_to_vertigo"
+      ],
+      "reason": "specific_aural_observations_supersede_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "low_mid_frequency_snhl_audiometry_pattern",
+      "specific_nodes": [
+        "audiometry_low_mid_freq_snhl_affected_ear",
+        "audiometry_fluctuating_thresholds"
+      ],
+      "reason": "specific_low_tone_audiometry_observations_supersedes_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "supportive_md_hydrops_test_pattern",
+      "specific_nodes": [
+        "vemp_abnormality",
+        "ecochg_abnormality",
+        "delayed_gad_mri_eh_ple"
+      ],
+      "reason": "specific_hydrops_test_observations_supersedes_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "caloric_vhit_dissociation_pattern",
+      "specific_nodes": [
+        "vhit_caloric_dissociation_md_like"
+      ],
+      "reason": "specific_md_caloric_vhit_dissociation_observation_supersedes_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_observed_states",
+      "nodes": [
+        "vemp_abnormality",
+        "ecochg_abnormality",
+        "delayed_gad_mri_eh_ple",
+        "vhit_caloric_dissociation_md_like"
+      ],
+      "states": [
+        "no"
+      ],
+      "reason": "negative_supportive_md_lab_or_dissociation_observation_is_no_update_in_posterior_layer"
+    },
+    {
+      "rule_type": "suppress_correlated_sibling_nodes_except_one",
+      "cluster_id": "md_nested_duration_threshold_cluster",
+      "cluster_nodes": [
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h"
+      ],
+      "priority_order": [
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h"
+      ],
+      "reason": "nested_md_duration_thresholds_share_one_underlying_attack_duration_observation_when_states_are_identical",
+      "apply_only_when_observed_states_same": true
+    }
+  ],
+  "family_state_nodes": [
+    {
+      "id": "md_spectrum_family_state",
+      "states": [
+        "none",
+        "definite_meniere_disease",
+        "early_probable_meniere_spectrum",
+        "cochlear_hydrops_auditory_only",
+        "recurrent_low_tone_snhl"
+      ]
+    }
+  ],
+  "disease_posterior_targets": [
+    "dx_meniere_disease",
+    "dx_early_probable_meniere_spectrum"
+  ],
+  "posterior_projections": [
+    {
+      "target_node": "dx_meniere_disease",
+      "source_node": "md_spectrum_family_state",
+      "state_weights": [
+        {
+          "state": "definite_meniere_disease",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "target_node": "dx_early_probable_meniere_spectrum",
+      "source_node": "md_spectrum_family_state",
+      "state_weights": [
+        {
+          "state": "early_probable_meniere_spectrum",
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "prior_profile_spec": {
+    "root_node": "md_spectrum_family_state",
+    "reference_state": "none",
+    "default_profile": "config/prior_profiles/illustrative_reference_v1.json",
+    "default_profile_role": "illustrative_reference_only",
+    "deployment_requirement": "supply a target-population prior profile or explicitly accept the illustrative reference profile for non-clinical reproducibility only"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "family_id": "bppv",
+  "clinical_version": "0.3.0",
+  "source_contracts": {
+    "positioning_dix_hallpike": {
+      "allowed_outputs": [
+        "dh_torsional_upbeating_nystagmus",
+        "positional_nystagmus_latency_present",
+        "positional_nystagmus_duration_less_than_60s"
+      ],
+      "mapping": {
+        "torsional_upbeating_present": {
+          "dh_torsional_upbeating_nystagmus": "yes",
+          "positional_nystagmus_latency_present": "yes",
+          "positional_nystagmus_duration_less_than_60s": "yes"
+        },
+        "torsional_upbeating_absent": {
+          "dh_torsional_upbeating_nystagmus": "no",
+          "positional_nystagmus_latency_present": "no",
+          "positional_nystagmus_duration_less_than_60s": "no"
+        },
+        "indeterminate": {
+          "dh_torsional_upbeating_nystagmus": "no",
+          "positional_nystagmus_latency_present": "no",
+          "positional_nystagmus_duration_less_than_60s": "no"
+        }
+      },
+      "forbidden_outputs": [
+        "roll_test_horizontal_nystagmus",
+        "horizontal_geotropic_nystagmus",
+        "horizontal_apogeotropic_nystagmus",
+        "positional_vertigo_without_visible_nystagmus"
+      ]
+    },
+    "positioning_roll_test": {
+      "allowed_outputs": [
+        "roll_test_horizontal_nystagmus",
+        "horizontal_geotropic_nystagmus",
+        "horizontal_apogeotropic_nystagmus"
+      ],
+      "mapping": {
+        "geotropic_present": {
+          "roll_test_horizontal_nystagmus": "yes",
+          "horizontal_geotropic_nystagmus": "yes",
+          "horizontal_apogeotropic_nystagmus": "no"
+        },
+        "apogeotropic_present": {
+          "roll_test_horizontal_nystagmus": "yes",
+          "horizontal_geotropic_nystagmus": "no",
+          "horizontal_apogeotropic_nystagmus": "yes"
+        },
+        "absent": {
+          "roll_test_horizontal_nystagmus": "no",
+          "horizontal_geotropic_nystagmus": "no",
+          "horizontal_apogeotropic_nystagmus": "no"
+        },
+        "indeterminate": {
+          "roll_test_horizontal_nystagmus": "no",
+          "horizontal_geotropic_nystagmus": "no",
+          "horizontal_apogeotropic_nystagmus": "no"
+        }
+      },
+      "forbidden_outputs": [
+        "dh_torsional_upbeating_nystagmus",
+        "positional_nystagmus_latency_present",
+        "positional_nystagmus_duration_less_than_60s",
+        "positional_vertigo_without_visible_nystagmus"
+      ]
+    },
+    "clinical_history_positional": {
+      "allowed_outputs": [
+        "hx_positional_trigger"
+      ],
+      "mapping": {
+        "present": {
+          "hx_positional_trigger": "yes"
+        },
+        "absent": {
+          "hx_positional_trigger": "no"
+        },
+        "unknown": {
+          "hx_positional_trigger": "no"
+        }
+      },
+      "forbidden_outputs": [
+        "dh_torsional_upbeating_nystagmus",
+        "positional_nystagmus_latency_present",
+        "positional_nystagmus_duration_less_than_60s",
+        "roll_test_horizontal_nystagmus",
+        "horizontal_geotropic_nystagmus",
+        "horizontal_apogeotropic_nystagmus",
+        "positional_vertigo_without_visible_nystagmus"
+      ]
+    },
+    "clinical_history_subjective_positional": {
+      "allowed_outputs": [
+        "positional_vertigo_without_visible_nystagmus"
+      ],
+      "mapping": {
+        "present": {
+          "positional_vertigo_without_visible_nystagmus": "yes"
+        },
+        "absent": {
+          "positional_vertigo_without_visible_nystagmus": "no"
+        },
+        "unknown": {
+          "positional_vertigo_without_visible_nystagmus": "no"
+        }
+      },
+      "forbidden_outputs": [
+        "dh_torsional_upbeating_nystagmus",
+        "positional_nystagmus_latency_present",
+        "positional_nystagmus_duration_less_than_60s",
+        "roll_test_horizontal_nystagmus",
+        "horizontal_geotropic_nystagmus",
+        "horizontal_apogeotropic_nystagmus",
+        "hx_positional_trigger"
+      ]
+    }
+  }
+}

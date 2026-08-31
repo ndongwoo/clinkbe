@@ -1,0 +1,37 @@
+{
+  "manifest_schema": "clinical_v0_3.project_manifest.v1",
+  "bundle_id": "clinical_v0_3",
+  "domain": "vestibular",
+  "clinical_version": "0.3",
+  "bundle_type": "cpd_native_generated_runtime",
+  "runtime_loader": "clinkbe.clinical_v0_3_runtime",
+  "source_policy": "clinkbe_bppv_md_focused_policy",
+  "active_family_source_of_truth": {
+    "directory": "families",
+    "manifest_name": "family_manifest.json",
+    "selection_rule": "one manifest-bearing family directory is one active family"
+  },
+  "generated_runtime_contract": {
+    "directory": "generated",
+    "manifest_output_key": "generated_runtime_file",
+    "filename_pattern": "active_*_cpd_native_bn_v0_3.json",
+    "artifact_family_id_must_match_manifest": true
+  },
+  "inference_invariants": {
+    "direction": [
+      "family_state",
+      "latent_or_finding",
+      "raw_observation"
+    ],
+    "unknown_is_not_negative": true,
+    "family_posteriors_not_cross_normalized": true
+  },
+  "release_scope": {
+    "active_families": [
+      "bppv",
+      "md_hydrops"
+    ],
+    "closed_two_class_classifier": false,
+    "clinical_validation_claim": false
+  }
+}

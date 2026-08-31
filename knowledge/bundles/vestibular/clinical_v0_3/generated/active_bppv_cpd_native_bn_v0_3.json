@@ -1,0 +1,810 @@
+{
+  "family_id": "bppv",
+  "family": "bppv",
+  "cpd_design_id": "active_bppv_cpd_native_bn_v0_3",
+  "clinical_version": "0.3.0",
+  "artifact_role": "generated_runtime",
+  "source_spec_dir": "knowledge/bundles/vestibular/clinical_v0_3/families/bppv",
+  "source_policy": "clinkbe_bppv_md_focused_policy",
+  "graph": {
+    "nodes": [
+      {
+        "id": "bppv_family_state",
+        "node_type": "family_state",
+        "states": [
+          "none",
+          "pc_bppv",
+          "hc_bppv",
+          "subjective_possible_bppv",
+          "multi_canal_or_uncertain_bppv"
+        ]
+      },
+      {
+        "id": "latent_positional_triggered_brief_vertigo",
+        "node_type": "latent_node",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "latent_pc_bppv_positional_response",
+        "node_type": "latent_node",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "latent_hc_bppv_roll_response",
+        "node_type": "latent_node",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "latent_subjective_positional_syndrome",
+        "node_type": "latent_node",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "dix_hallpike_bppv_response",
+        "node_type": "maneuver_response",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "roll_test_bppv_response",
+        "node_type": "maneuver_response",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "hx_positional_trigger",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "dh_torsional_upbeating_nystagmus",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "positional_nystagmus_latency_present",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "positional_nystagmus_duration_less_than_60s",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "roll_test_horizontal_nystagmus",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "horizontal_geotropic_nystagmus",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "horizontal_apogeotropic_nystagmus",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "positional_vertigo_without_visible_nystagmus",
+        "node_type": "raw_observation",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "typical_positional_history",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "id": "subjective_bppv_pattern",
+        "node_type": "finding_pattern",
+        "states": [
+          "yes",
+          "no"
+        ]
+      }
+    ],
+    "cpds": [
+      {
+        "id": "cpd_bppv_family_state_root",
+        "node": "bppv_family_state",
+        "parents": [],
+        "probability_rows": [
+          {
+            "when": {},
+            "probabilities": {
+              "none": 0.7,
+              "pc_bppv": 0.1,
+              "hc_bppv": 0.1,
+              "subjective_possible_bppv": 0.08,
+              "multi_canal_or_uncertain_bppv": 0.02
+            }
+          }
+        ],
+        "prior_role": "illustrative_reference_only",
+        "prior_profile_id": "illustrative_reference_v1",
+        "clinical_calibration": false
+      },
+      {
+        "id": "cpd_bppv_state_to_latent_positional_triggered_brief_vertigo",
+        "node": "latent_positional_triggered_brief_vertigo",
+        "parents": [
+          "bppv_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "bppv_family_state": "none"
+            },
+            "probabilities": {
+              "yes": 0.12,
+              "no": 0.88
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "pc_bppv"
+            },
+            "probabilities": {
+              "yes": 0.88,
+              "no": 0.12
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "hc_bppv"
+            },
+            "probabilities": {
+              "yes": 0.84,
+              "no": 0.16
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "subjective_possible_bppv"
+            },
+            "probabilities": {
+              "yes": 0.86,
+              "no": 0.14
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "multi_canal_or_uncertain_bppv"
+            },
+            "probabilities": {
+              "yes": 0.9,
+              "no": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_bppv_state_to_latent_pc_bppv_positional_response",
+        "node": "latent_pc_bppv_positional_response",
+        "parents": [
+          "bppv_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "bppv_family_state": "none"
+            },
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "pc_bppv"
+            },
+            "probabilities": {
+              "yes": 0.98,
+              "no": 0.02
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "hc_bppv"
+            },
+            "probabilities": {
+              "yes": 0.02,
+              "no": 0.98
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "subjective_possible_bppv"
+            },
+            "probabilities": {
+              "yes": 0.05,
+              "no": 0.95
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "multi_canal_or_uncertain_bppv"
+            },
+            "probabilities": {
+              "yes": 0.7,
+              "no": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_bppv_state_to_latent_hc_bppv_roll_response",
+        "node": "latent_hc_bppv_roll_response",
+        "parents": [
+          "bppv_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "bppv_family_state": "none"
+            },
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "pc_bppv"
+            },
+            "probabilities": {
+              "yes": 0.02,
+              "no": 0.98
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "hc_bppv"
+            },
+            "probabilities": {
+              "yes": 0.98,
+              "no": 0.02
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "subjective_possible_bppv"
+            },
+            "probabilities": {
+              "yes": 0.05,
+              "no": 0.95
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "multi_canal_or_uncertain_bppv"
+            },
+            "probabilities": {
+              "yes": 0.7,
+              "no": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_bppv_state_to_latent_subjective_positional_syndrome",
+        "node": "latent_subjective_positional_syndrome",
+        "parents": [
+          "bppv_family_state"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "bppv_family_state": "none"
+            },
+            "probabilities": {
+              "yes": 0.03,
+              "no": 0.97
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "pc_bppv"
+            },
+            "probabilities": {
+              "yes": 0.2,
+              "no": 0.8
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "hc_bppv"
+            },
+            "probabilities": {
+              "yes": 0.2,
+              "no": 0.8
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "subjective_possible_bppv"
+            },
+            "probabilities": {
+              "yes": 0.92,
+              "no": 0.08
+            }
+          },
+          {
+            "when": {
+              "bppv_family_state": "multi_canal_or_uncertain_bppv"
+            },
+            "probabilities": {
+              "yes": 0.4,
+              "no": 0.6
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_pc_response_to_dix_hallpike_bppv_response",
+        "node": "dix_hallpike_bppv_response",
+        "parents": [
+          "latent_pc_bppv_positional_response"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_pc_bppv_positional_response": "yes"
+            },
+            "probabilities": {
+              "yes": 0.9,
+              "no": 0.1
+            }
+          },
+          {
+            "when": {
+              "latent_pc_bppv_positional_response": "no"
+            },
+            "probabilities": {
+              "yes": 0.04,
+              "no": 0.96
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_hc_response_to_roll_test_bppv_response",
+        "node": "roll_test_bppv_response",
+        "parents": [
+          "latent_hc_bppv_roll_response"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_hc_bppv_roll_response": "yes"
+            },
+            "probabilities": {
+              "yes": 0.9,
+              "no": 0.1
+            }
+          },
+          {
+            "when": {
+              "latent_hc_bppv_roll_response": "no"
+            },
+            "probabilities": {
+              "yes": 0.04,
+              "no": 0.96
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_dix_hallpike_response_to_dh_torsional_upbeating_nystagmus",
+        "node": "dh_torsional_upbeating_nystagmus",
+        "parents": [
+          "dix_hallpike_bppv_response"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "dix_hallpike_bppv_response": "yes"
+            },
+            "probabilities": {
+              "yes": 0.92,
+              "no": 0.08
+            }
+          },
+          {
+            "when": {
+              "dix_hallpike_bppv_response": "no"
+            },
+            "probabilities": {
+              "yes": 0.03,
+              "no": 0.97
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_dix_hallpike_response_to_positional_nystagmus_latency_present",
+        "node": "positional_nystagmus_latency_present",
+        "parents": [
+          "dix_hallpike_bppv_response"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "dix_hallpike_bppv_response": "yes"
+            },
+            "probabilities": {
+              "yes": 0.78,
+              "no": 0.22
+            }
+          },
+          {
+            "when": {
+              "dix_hallpike_bppv_response": "no"
+            },
+            "probabilities": {
+              "yes": 0.08,
+              "no": 0.92
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_dix_hallpike_response_to_positional_nystagmus_duration_less_than_60s",
+        "node": "positional_nystagmus_duration_less_than_60s",
+        "parents": [
+          "dix_hallpike_bppv_response"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "dix_hallpike_bppv_response": "yes"
+            },
+            "probabilities": {
+              "yes": 0.86,
+              "no": 0.14
+            }
+          },
+          {
+            "when": {
+              "dix_hallpike_bppv_response": "no"
+            },
+            "probabilities": {
+              "yes": 0.07,
+              "no": 0.93
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_roll_test_response_to_roll_test_horizontal_nystagmus",
+        "node": "roll_test_horizontal_nystagmus",
+        "parents": [
+          "roll_test_bppv_response"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "roll_test_bppv_response": "yes"
+            },
+            "probabilities": {
+              "yes": 0.94,
+              "no": 0.06
+            }
+          },
+          {
+            "when": {
+              "roll_test_bppv_response": "no"
+            },
+            "probabilities": {
+              "yes": 0.04,
+              "no": 0.96
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_roll_test_response_to_horizontal_geotropic_nystagmus",
+        "node": "horizontal_geotropic_nystagmus",
+        "parents": [
+          "roll_test_bppv_response"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "roll_test_bppv_response": "yes"
+            },
+            "probabilities": {
+              "yes": 0.66,
+              "no": 0.34
+            }
+          },
+          {
+            "when": {
+              "roll_test_bppv_response": "no"
+            },
+            "probabilities": {
+              "yes": 0.04,
+              "no": 0.96
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_roll_test_response_to_horizontal_apogeotropic_nystagmus",
+        "node": "horizontal_apogeotropic_nystagmus",
+        "parents": [
+          "roll_test_bppv_response"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "roll_test_bppv_response": "yes"
+            },
+            "probabilities": {
+              "yes": 0.36,
+              "no": 0.64
+            }
+          },
+          {
+            "when": {
+              "roll_test_bppv_response": "no"
+            },
+            "probabilities": {
+              "yes": 0.03,
+              "no": 0.97
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_to_typical_positional_history",
+        "node": "typical_positional_history",
+        "parents": [
+          "latent_positional_triggered_brief_vertigo"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_positional_triggered_brief_vertigo": "yes"
+            },
+            "probabilities": {
+              "yes": 0.86,
+              "no": 0.14
+            }
+          },
+          {
+            "when": {
+              "latent_positional_triggered_brief_vertigo": "no"
+            },
+            "probabilities": {
+              "yes": 0.14,
+              "no": 0.86
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_typical_positional_history_to_hx_positional_trigger",
+        "node": "hx_positional_trigger",
+        "parents": [
+          "typical_positional_history"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "typical_positional_history": "yes"
+            },
+            "probabilities": {
+              "yes": 1.0,
+              "no": 0.0
+            }
+          },
+          {
+            "when": {
+              "typical_positional_history": "no"
+            },
+            "probabilities": {
+              "yes": 0.0,
+              "no": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_latent_to_subjective_bppv_pattern",
+        "node": "subjective_bppv_pattern",
+        "parents": [
+          "latent_subjective_positional_syndrome"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "latent_subjective_positional_syndrome": "yes"
+            },
+            "probabilities": {
+              "yes": 0.82,
+              "no": 0.18
+            }
+          },
+          {
+            "when": {
+              "latent_subjective_positional_syndrome": "no"
+            },
+            "probabilities": {
+              "yes": 0.06,
+              "no": 0.94
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpd_subjective_bppv_pattern_to_positional_vertigo",
+        "node": "positional_vertigo_without_visible_nystagmus",
+        "parents": [
+          "subjective_bppv_pattern"
+        ],
+        "probability_rows": [
+          {
+            "when": {
+              "subjective_bppv_pattern": "yes"
+            },
+            "probabilities": {
+              "yes": 1.0,
+              "no": 0.0
+            }
+          },
+          {
+            "when": {
+              "subjective_bppv_pattern": "no"
+            },
+            "probabilities": {
+              "yes": 0.0,
+              "no": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "observed_evidence_nodes": [
+    "hx_positional_trigger",
+    "dh_torsional_upbeating_nystagmus",
+    "positional_nystagmus_latency_present",
+    "positional_nystagmus_duration_less_than_60s",
+    "roll_test_horizontal_nystagmus",
+    "horizontal_geotropic_nystagmus",
+    "horizontal_apogeotropic_nystagmus",
+    "positional_vertigo_without_visible_nystagmus"
+  ],
+  "evidence_suppression_rules": [
+    {
+      "rule_type": "suppress_node_unless_any_specific_present",
+      "node": "typical_positional_history",
+      "specific_nodes": [
+        "hx_positional_trigger"
+      ],
+      "specific_states": [
+        "yes"
+      ],
+      "reason": "typical_positional_history_is_not_standalone_posterior_evidence"
+    },
+    {
+      "rule_type": "suppress_node_unless_any_specific_present",
+      "node": "subjective_bppv_pattern",
+      "specific_nodes": [
+        "positional_vertigo_without_visible_nystagmus"
+      ],
+      "specific_states": [
+        "yes"
+      ],
+      "reason": "subjective_bppv_pattern_is_not_standalone_posterior_evidence"
+    }
+  ],
+  "family_state_nodes": [
+    {
+      "id": "bppv_family_state",
+      "states": [
+        "none",
+        "pc_bppv",
+        "hc_bppv",
+        "subjective_possible_bppv",
+        "multi_canal_or_uncertain_bppv"
+      ]
+    }
+  ],
+  "disease_posterior_targets": [
+    "dx_pc_bppv",
+    "dx_hc_bppv",
+    "dx_subjective_or_possible_bppv"
+  ],
+  "posterior_projections": [
+    {
+      "target_node": "dx_pc_bppv",
+      "source_node": "bppv_family_state",
+      "state_weights": [
+        {
+          "state": "pc_bppv",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "target_node": "dx_hc_bppv",
+      "source_node": "bppv_family_state",
+      "state_weights": [
+        {
+          "state": "hc_bppv",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "target_node": "dx_subjective_or_possible_bppv",
+      "source_node": "bppv_family_state",
+      "state_weights": [
+        {
+          "state": "subjective_possible_bppv",
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "prior_profile_spec": {
+    "root_node": "bppv_family_state",
+    "reference_state": "none",
+    "default_profile": "config/prior_profiles/illustrative_reference_v1.json",
+    "default_profile_role": "illustrative_reference_only",
+    "deployment_requirement": "supply a target-population prior profile or explicitly accept the illustrative reference profile for non-clinical reproducibility only"
+  },
+  "acceptance_criteria": [
+    "BPPV published posterior outputs are direct marginals of mutually exclusive family root states.",
+    "Raw maneuver observations are not independently multiplied outside the family graph.",
+    "BPPV outputs remain family-specific and are not normalized against the MD family.",
+    "No clinical treatment, triage, or safety recommendation is generated by this focused family."
+  ]
+}

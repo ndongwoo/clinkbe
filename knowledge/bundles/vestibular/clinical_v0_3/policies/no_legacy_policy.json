@@ -1,0 +1,35 @@
+{
+  "policy_id": "clinkbe_bppv_md_focused_policy",
+  "version": "0.3.0",
+  "description": "Focused runtime policy for the BPPV and Ménière disease Knowledge Objects.",
+  "allowed_active_families": [
+    "bppv",
+    "md_hydrops"
+  ],
+  "forbidden_node_statuses": [
+    "retired",
+    "shadow_only",
+    "inactive_legacy_contract"
+  ],
+  "forbidden_terms_case_insensitive": [
+    "legacy",
+    "retired",
+    "shadow",
+    "alias",
+    "compatibility",
+    "migration"
+  ],
+  "forbidden_node_ids": [
+    "unilateral_abnormal_head_impulse_test",
+    "unilateral_vhit_gain_reduction_or_corrective_saccades",
+    "bilateral_vhit_gain_reduction",
+    "vhit_normal_or_preserved"
+  ],
+  "runtime_rules": {
+    "active_raw_observation_must_have_graph_node": true,
+    "active_raw_observation_must_have_cpd": true,
+    "active_raw_observation_must_be_in_observed_evidence_nodes": true,
+    "unknown_must_remain_no_evidence": true,
+    "cross_family_posterior_normalization_forbidden": true
+  }
+}

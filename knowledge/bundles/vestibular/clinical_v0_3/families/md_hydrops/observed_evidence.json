@@ -1,0 +1,20 @@
+{
+  "family_id": "md_hydrops",
+  "clinical_version": "0.3.0",
+  "observed_evidence_nodes": [
+    "hx_two_or_more_vertigo_episodes",
+    "hx_spontaneous_vertigo",
+    "hx_attack_duration_20min_to_12h",
+    "hx_attack_duration_20min_to_24h",
+    "hx_fluctuating_hearing_loss",
+    "hx_tinnitus_affected_ear",
+    "hx_aural_fullness_affected_ear",
+    "hx_aural_symptom_temporal_relation_to_vertigo",
+    "audiometry_low_mid_freq_snhl_affected_ear",
+    "audiometry_fluctuating_thresholds",
+    "vhit_caloric_dissociation_md_like",
+    "vemp_abnormality",
+    "ecochg_abnormality",
+    "delayed_gad_mri_eh_ple"
+  ]
+}

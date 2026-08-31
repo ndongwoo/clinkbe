@@ -1,0 +1,4 @@
+include README.md LICENSE CITATION.cff CHANGELOG.md
+recursive-include knowledge *.json
+recursive-include src/clinkbe/data *.json
+recursive-include examples *.json *.py

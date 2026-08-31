@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use ClinKBE, please cite this software release."
+title: "ClinKBE"
+version: "0.3.0"
+date-released: "2026-08-27"
+authors:
+  - family-names: "Nam"
+    given-names: "Dong Woo"
+    email: "ndongwoo@gmail.com"
+  - family-names: "Koo"
+    given-names: "Ja-Won"
+license: "Apache-2.0"
+keywords:
+  - computable biomedical knowledge
+  - Bayesian network
+  - BPPV
+  - Ménière disease
+  - reproducibility

@@ -1,0 +1,29 @@
+{
+  "family_id": "bppv",
+  "clinical_version": "0.3.0",
+  "policy_type": "suppress_node_unless_any_specific_present",
+  "rules": [
+    {
+      "rule_type": "suppress_node_unless_any_specific_present",
+      "node": "typical_positional_history",
+      "specific_nodes": [
+        "hx_positional_trigger"
+      ],
+      "specific_states": [
+        "yes"
+      ],
+      "reason": "typical_positional_history_is_not_standalone_posterior_evidence"
+    },
+    {
+      "rule_type": "suppress_node_unless_any_specific_present",
+      "node": "subjective_bppv_pattern",
+      "specific_nodes": [
+        "positional_vertigo_without_visible_nystagmus"
+      ],
+      "specific_states": [
+        "yes"
+      ],
+      "reason": "subjective_bppv_pattern_is_not_standalone_posterior_evidence"
+    }
+  ]
+}

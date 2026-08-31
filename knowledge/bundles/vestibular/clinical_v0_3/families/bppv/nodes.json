@@ -1,0 +1,91 @@
+{
+  "family_id": "bppv",
+  "clinical_version": "0.3.0",
+  "nodes": [
+    {
+      "id": "bppv_family_state",
+      "node_type": "family_state",
+      "states": ["none", "pc_bppv", "hc_bppv", "subjective_possible_bppv", "multi_canal_or_uncertain_bppv"]
+    },
+    {
+      "id": "latent_positional_triggered_brief_vertigo",
+      "node_type": "latent_node",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "latent_pc_bppv_positional_response",
+      "node_type": "latent_node",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "latent_hc_bppv_roll_response",
+      "node_type": "latent_node",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "latent_subjective_positional_syndrome",
+      "node_type": "latent_node",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "dix_hallpike_bppv_response",
+      "node_type": "maneuver_response",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "roll_test_bppv_response",
+      "node_type": "maneuver_response",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "hx_positional_trigger",
+      "node_type": "raw_observation",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "dh_torsional_upbeating_nystagmus",
+      "node_type": "raw_observation",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "positional_nystagmus_latency_present",
+      "node_type": "raw_observation",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "positional_nystagmus_duration_less_than_60s",
+      "node_type": "raw_observation",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "roll_test_horizontal_nystagmus",
+      "node_type": "raw_observation",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "horizontal_geotropic_nystagmus",
+      "node_type": "raw_observation",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "horizontal_apogeotropic_nystagmus",
+      "node_type": "raw_observation",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "positional_vertigo_without_visible_nystagmus",
+      "node_type": "raw_observation",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "typical_positional_history",
+      "node_type": "finding_pattern",
+      "states": ["yes", "no"]
+    },
+    {
+      "id": "subjective_bppv_pattern",
+      "node_type": "finding_pattern",
+      "states": ["yes", "no"]
+    }
+  ]
+}

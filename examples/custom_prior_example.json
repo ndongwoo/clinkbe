@@ -1,0 +1,30 @@
+{
+  "profile_id": "custom_example_v1",
+  "version": "1.0.0",
+  "clinical_calibration": false,
+  "description": "Illustrative custom prior profile. Replace with a target-population prior for deployment research.",
+  "families": {
+    "bppv": {
+      "root_node": "bppv_family_state",
+      "reference_state": "none",
+      "state_probabilities": {
+        "none": 0.90,
+        "pc_bppv": 0.04,
+        "hc_bppv": 0.03,
+        "subjective_possible_bppv": 0.02,
+        "multi_canal_or_uncertain_bppv": 0.01
+      }
+    },
+    "md_hydrops": {
+      "root_node": "md_spectrum_family_state",
+      "reference_state": "none",
+      "state_probabilities": {
+        "none": 0.90,
+        "definite_meniere_disease": 0.025,
+        "early_probable_meniere_spectrum": 0.025,
+        "cochlear_hydrops_auditory_only": 0.025,
+        "recurrent_low_tone_snhl": 0.025
+      }
+    }
+  }
+}

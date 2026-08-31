@@ -1,0 +1,272 @@
+{
+  "family_id": "md_hydrops",
+  "clinical_version": "0.3.0",
+  "source_contracts": {
+    "clinical_history_vertigo": {
+      "allowed_outputs": [
+        "hx_two_or_more_vertigo_episodes",
+        "hx_spontaneous_vertigo"
+      ],
+      "mapping": {
+        "definite_present": {
+          "hx_two_or_more_vertigo_episodes": "yes",
+          "hx_spontaneous_vertigo": "yes"
+        },
+        "definite_absent": {
+          "hx_two_or_more_vertigo_episodes": "no",
+          "hx_spontaneous_vertigo": "no"
+        },
+        "unknown": {
+          "hx_two_or_more_vertigo_episodes": "unknown",
+          "hx_spontaneous_vertigo": "unknown"
+        }
+      },
+      "forbidden_outputs": [
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h",
+        "hx_fluctuating_hearing_loss",
+        "hx_tinnitus_affected_ear",
+        "hx_aural_fullness_affected_ear",
+        "hx_aural_symptom_temporal_relation_to_vertigo",
+        "audiometry_low_mid_freq_snhl_affected_ear",
+        "audiometry_fluctuating_thresholds",
+        "vhit_caloric_dissociation_md_like",
+        "vemp_abnormality",
+        "ecochg_abnormality",
+        "delayed_gad_mri_eh_ple"
+      ]
+    },
+    "clinical_history_duration": {
+      "allowed_outputs": [
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h"
+      ],
+      "mapping": {
+        "definite_present": {
+          "hx_attack_duration_20min_to_12h": "yes",
+          "hx_attack_duration_20min_to_24h": "yes"
+        },
+        "definite_absent": {
+          "hx_attack_duration_20min_to_12h": "no",
+          "hx_attack_duration_20min_to_24h": "no"
+        },
+        "unknown": {
+          "hx_attack_duration_20min_to_12h": "unknown",
+          "hx_attack_duration_20min_to_24h": "unknown"
+        }
+      },
+      "forbidden_outputs": [
+        "hx_two_or_more_vertigo_episodes",
+        "hx_spontaneous_vertigo",
+        "hx_fluctuating_hearing_loss",
+        "hx_tinnitus_affected_ear",
+        "hx_aural_fullness_affected_ear",
+        "hx_aural_symptom_temporal_relation_to_vertigo",
+        "audiometry_low_mid_freq_snhl_affected_ear",
+        "audiometry_fluctuating_thresholds",
+        "vhit_caloric_dissociation_md_like",
+        "vemp_abnormality",
+        "ecochg_abnormality",
+        "delayed_gad_mri_eh_ple"
+      ]
+    },
+    "clinical_history_aural_symptoms": {
+      "allowed_outputs": [
+        "hx_fluctuating_hearing_loss",
+        "hx_tinnitus_affected_ear",
+        "hx_aural_fullness_affected_ear",
+        "hx_aural_symptom_temporal_relation_to_vertigo"
+      ],
+      "mapping": {
+        "all_present": {
+          "hx_fluctuating_hearing_loss": "yes",
+          "hx_tinnitus_affected_ear": "yes",
+          "hx_aural_fullness_affected_ear": "yes",
+          "hx_aural_symptom_temporal_relation_to_vertigo": "yes"
+        },
+        "all_absent": {
+          "hx_fluctuating_hearing_loss": "no",
+          "hx_tinnitus_affected_ear": "no",
+          "hx_aural_fullness_affected_ear": "no",
+          "hx_aural_symptom_temporal_relation_to_vertigo": "no"
+        },
+        "unknown": {
+          "hx_fluctuating_hearing_loss": "unknown",
+          "hx_tinnitus_affected_ear": "unknown",
+          "hx_aural_fullness_affected_ear": "unknown",
+          "hx_aural_symptom_temporal_relation_to_vertigo": "unknown"
+        }
+      },
+      "forbidden_outputs": [
+        "hx_two_or_more_vertigo_episodes",
+        "hx_spontaneous_vertigo",
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h",
+        "audiometry_low_mid_freq_snhl_affected_ear",
+        "audiometry_fluctuating_thresholds",
+        "vhit_caloric_dissociation_md_like",
+        "vemp_abnormality",
+        "ecochg_abnormality",
+        "delayed_gad_mri_eh_ple"
+      ]
+    },
+    "audiometry_low_frequency": {
+      "allowed_outputs": [
+        "audiometry_low_mid_freq_snhl_affected_ear",
+        "audiometry_fluctuating_thresholds"
+      ],
+      "mapping": {
+        "present": {
+          "audiometry_low_mid_freq_snhl_affected_ear": "yes",
+          "audiometry_fluctuating_thresholds": "yes"
+        },
+        "absent": {
+          "audiometry_low_mid_freq_snhl_affected_ear": "no",
+          "audiometry_fluctuating_thresholds": "no"
+        },
+        "unknown": {
+          "audiometry_low_mid_freq_snhl_affected_ear": "unknown",
+          "audiometry_fluctuating_thresholds": "unknown"
+        }
+      },
+      "forbidden_outputs": [
+        "hx_two_or_more_vertigo_episodes",
+        "hx_spontaneous_vertigo",
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h",
+        "hx_fluctuating_hearing_loss",
+        "hx_tinnitus_affected_ear",
+        "hx_aural_fullness_affected_ear",
+        "hx_aural_symptom_temporal_relation_to_vertigo",
+        "vhit_caloric_dissociation_md_like",
+        "vemp_abnormality",
+        "ecochg_abnormality",
+        "delayed_gad_mri_eh_ple"
+      ]
+    },
+    "vhit_caloric_dissociation": {
+      "allowed_outputs": [
+        "vhit_caloric_dissociation_md_like"
+      ],
+      "mapping": {
+        "md_like_present": {
+          "vhit_caloric_dissociation_md_like": "yes"
+        },
+        "md_like_absent": {
+          "vhit_caloric_dissociation_md_like": "no"
+        },
+        "unknown": {
+          "vhit_caloric_dissociation_md_like": "unknown"
+        }
+      },
+      "forbidden_outputs": [
+        "hx_two_or_more_vertigo_episodes",
+        "hx_spontaneous_vertigo",
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h",
+        "hx_fluctuating_hearing_loss",
+        "hx_tinnitus_affected_ear",
+        "hx_aural_fullness_affected_ear",
+        "hx_aural_symptom_temporal_relation_to_vertigo",
+        "audiometry_low_mid_freq_snhl_affected_ear",
+        "audiometry_fluctuating_thresholds",
+        "vemp_abnormality",
+        "ecochg_abnormality",
+        "delayed_gad_mri_eh_ple"
+      ]
+    },
+    "vemp_abnormality": {
+      "allowed_outputs": [
+        "vemp_abnormality"
+      ],
+      "mapping": {
+        "abnormal": {
+          "vemp_abnormality": "yes"
+        },
+        "normal": {
+          "vemp_abnormality": "no"
+        },
+        "unknown": {
+          "vemp_abnormality": "unknown"
+        }
+      },
+      "forbidden_outputs": [
+        "hx_two_or_more_vertigo_episodes",
+        "hx_spontaneous_vertigo",
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h",
+        "hx_fluctuating_hearing_loss",
+        "hx_tinnitus_affected_ear",
+        "hx_aural_fullness_affected_ear",
+        "hx_aural_symptom_temporal_relation_to_vertigo",
+        "audiometry_low_mid_freq_snhl_affected_ear",
+        "audiometry_fluctuating_thresholds",
+        "vhit_caloric_dissociation_md_like",
+        "ecochg_abnormality",
+        "delayed_gad_mri_eh_ple"
+      ]
+    },
+    "ecochg_abnormality": {
+      "allowed_outputs": [
+        "ecochg_abnormality"
+      ],
+      "mapping": {
+        "abnormal": {
+          "ecochg_abnormality": "yes"
+        },
+        "normal": {
+          "ecochg_abnormality": "no"
+        },
+        "unknown": {
+          "ecochg_abnormality": "unknown"
+        }
+      },
+      "forbidden_outputs": [
+        "hx_two_or_more_vertigo_episodes",
+        "hx_spontaneous_vertigo",
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h",
+        "hx_fluctuating_hearing_loss",
+        "hx_tinnitus_affected_ear",
+        "hx_aural_fullness_affected_ear",
+        "hx_aural_symptom_temporal_relation_to_vertigo",
+        "audiometry_low_mid_freq_snhl_affected_ear",
+        "audiometry_fluctuating_thresholds",
+        "vhit_caloric_dissociation_md_like",
+        "vemp_abnormality",
+        "delayed_gad_mri_eh_ple"
+      ]
+    },
+    "imaging_delayed_gad_mri": {
+      "allowed_outputs": [
+        "delayed_gad_mri_eh_ple"
+      ],
+      "mapping": {
+        "positive": {
+          "delayed_gad_mri_eh_ple": "yes"
+        },
+        "negative": {
+          "delayed_gad_mri_eh_ple": "no"
+        },
+        "unknown": {
+          "delayed_gad_mri_eh_ple": "unknown"
+        }
+      },
+      "forbidden_outputs": [
+        "hx_two_or_more_vertigo_episodes",
+        "hx_spontaneous_vertigo",
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h",
+        "hx_fluctuating_hearing_loss",
+        "hx_tinnitus_affected_ear",
+        "hx_aural_fullness_affected_ear",
+        "hx_aural_symptom_temporal_relation_to_vertigo",
+        "audiometry_low_mid_freq_snhl_affected_ear",
+        "audiometry_fluctuating_thresholds",
+        "vhit_caloric_dissociation_md_like",
+        "vemp_abnormality",
+        "ecochg_abnormality"
+      ]
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "family_id": "md_hydrops",
+  "clinical_version": "0.3.0",
+  "policy_type": "suppress_node_unless_any_specific_present",
+  "rules": [
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "md_episodic_vertigo_core",
+      "specific_nodes": [
+        "hx_two_or_more_vertigo_episodes",
+        "hx_spontaneous_vertigo"
+      ],
+      "reason": "specific_md_episodic_vertigo_observations_supersede_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "md_definite_duration_pattern",
+      "specific_nodes": [
+        "hx_attack_duration_20min_to_12h"
+      ],
+      "reason": "specific_definite_duration_observation_supersedes_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "md_probable_duration_pattern",
+      "specific_nodes": [
+        "hx_attack_duration_20min_to_24h"
+      ],
+      "reason": "specific_probable_duration_observation_supersedes_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "unilateral_fluctuating_aural_symptom_pattern",
+      "specific_nodes": [
+        "hx_fluctuating_hearing_loss",
+        "hx_tinnitus_affected_ear",
+        "hx_aural_fullness_affected_ear",
+        "hx_aural_symptom_temporal_relation_to_vertigo"
+      ],
+      "reason": "specific_aural_observations_supersede_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "low_mid_frequency_snhl_audiometry_pattern",
+      "specific_nodes": [
+        "audiometry_low_mid_freq_snhl_affected_ear",
+        "audiometry_fluctuating_thresholds"
+      ],
+      "reason": "specific_low_tone_audiometry_observations_supersedes_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "supportive_md_hydrops_test_pattern",
+      "specific_nodes": [
+        "vemp_abnormality",
+        "ecochg_abnormality",
+        "delayed_gad_mri_eh_ple"
+      ],
+      "reason": "specific_hydrops_test_observations_supersedes_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_aggregate_when_specific_present",
+      "aggregate_node": "caloric_vhit_dissociation_pattern",
+      "specific_nodes": [
+        "vhit_caloric_dissociation_md_like"
+      ],
+      "reason": "specific_md_caloric_vhit_dissociation_observation_supersedes_aggregate_finding"
+    },
+    {
+      "rule_type": "suppress_observed_states",
+      "nodes": [
+        "vemp_abnormality",
+        "ecochg_abnormality",
+        "delayed_gad_mri_eh_ple",
+        "vhit_caloric_dissociation_md_like"
+      ],
+      "states": [
+        "no"
+      ],
+      "reason": "negative_supportive_md_lab_or_dissociation_observation_is_no_update_in_posterior_layer"
+    },
+    {
+      "rule_type": "suppress_correlated_sibling_nodes_except_one",
+      "cluster_id": "md_nested_duration_threshold_cluster",
+      "cluster_nodes": [
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h"
+      ],
+      "priority_order": [
+        "hx_attack_duration_20min_to_12h",
+        "hx_attack_duration_20min_to_24h"
+      ],
+      "reason": "nested_md_duration_thresholds_share_one_underlying_attack_duration_observation_when_states_are_identical",
+      "apply_only_when_observed_states_same": true
+    }
+  ]
+}
