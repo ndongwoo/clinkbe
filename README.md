@@ -80,9 +80,14 @@ The numerical CPDs and bundled reference prior have not been calibrated from pat
 
 ## Archive
 
-GitHub: [GITHUB_URL_PLACEHOLDER]
+GitHub repository:
+https://github.com/ndongwoo/clinkbe
 
-Zenodo DOI: [ZENODO_DOI_PLACEHOLDER]
+Version 0.3.0 release:
+https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.0
+
+Archived software release:
+https://doi.org/10.5281/zenodo.22194098
 
 ## License
 
