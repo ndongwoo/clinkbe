@@ -161,3 +161,23 @@ def test_every_evidence_rule_targets_accepted_observations(family):
         for k in ("nodes", "specific_nodes", "cluster_nodes"):
             referenced += rule.get(k, []) or []
         assert referenced and set(referenced) <= accepted, rule.get("rule_id")
+
+
+# --- prior paths that must not fall back to the bundled prior (v0.3.4) -------
+
+
+def test_empty_direct_root_prior_is_rejected():
+    with pytest.raises(ValueError, match="exactly the root states"):
+        run_v03_inference({"family": "bppv", "hx_positional_trigger": "yes"}, root_state_prior={}, knowledge_root=KNOWLEDGE)
+
+
+@pytest.mark.parametrize("legacy", [{"dx_pc_bppv": 0.99}, {"dx_pc_bppv": float("nan")}, {}])
+@pytest.mark.parametrize("family, node", [("bppv", "hx_positional_trigger"), ("md_hydrops", "vemp_abnormality")])
+def test_unsupported_legacy_priors_are_rejected(legacy, family, node):
+    with pytest.raises(ValueError, match="not supported"):
+        run_v03_inference({"family": family, node: "yes"}, priors=legacy, knowledge_root=KNOWLEDGE)
+
+
+def test_unsupported_legacy_priors_are_rejected_for_all_families():
+    with pytest.raises(ValueError, match="not supported"):
+        run_v03_inference_all_families({"hx_positional_trigger": "yes"}, priors={"dx_pc_bppv": 0.99}, knowledge_root=KNOWLEDGE)

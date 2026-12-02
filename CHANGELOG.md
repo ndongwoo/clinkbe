@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.4 — 2026-12-02
+
+Prior-path validation. No knowledge, CPD, or runtime model changes; BPPV and MD remain `clinical_version` 0.3.3, and all published results are unchanged.
+
+- **An empty direct prior is rejected.** `root_state_prior={}` previously fell back to the bundled root distribution while the result still reported `direct_root_state_prior` as its prior source. It now raises an error naming the required root states.
+- **Unsupported legacy priors are rejected.** Neither bundled model defines a `root_prior_from_disease_priors` mapping, so the legacy `priors=` argument was ignored silently (including empty and NaN values). It now raises an error directing the caller to `prior_profile` or `root_state_prior`. Where such a mapping exists, legacy priors must be a non-empty set of finite values in [0, 1].
+- Supplying both `priors` and `root_state_prior` is rejected even when one of them is empty.
+- Added regression tests to `tests/test_input_validation.py`.
+
 ## 0.3.3 — 2026-12-02
 
 Input-validation and evidence-rule cleanup. The four published synthetic examples and their Bayes factors are unchanged.

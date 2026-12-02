@@ -1,4 +1,4 @@
-# ClinKBE v0.3.3
+# ClinKBE v0.3.4
 
 ClinKBE is a compact Python implementation of family-scoped generative Bayesian clinical Knowledge Objects. This software-only release contains two focused models:
 
@@ -46,7 +46,7 @@ then run:
 python examples/run_custom_prior.py
 ```
 
-A prior profile must provide a complete probability distribution over the mutually exclusive root states and sum to 1.
+A prior profile must provide a complete probability distribution over the mutually exclusive root states and sum to 1. An empty `root_state_prior` is rejected rather than replaced by the bundled distribution. The bundled models do not support the legacy `priors=` argument, which raises an error.
 
 ## Bayes factors
 
@@ -85,7 +85,7 @@ The `generated/` directory contains the executable CPD-native family artifacts u
 
 A case is a dictionary of raw observations, plus the optional metadata keys `case_id` and `family`. Each observation takes `yes`, `no` or an unknown value (`unknown`, `N/A`, `not_tested`, empty string or `None`). Values are case-insensitive, and Python `True`/`False` are accepted. Only the family's declared raw observations are accepted; internal aggregate or pattern nodes cannot be entered.
 
-Invalid input raises `CaseInputError` instead of being dropped. This covers misspelled or unknown observation names, another family's observations in a single-family call, and values such as `1`, `"true"` or `"positive"`. A case with observations from several families and no `family` key must be run with `run_v03_inference_all_families()`. Prior profiles must contain finite probabilities and must declare the model's root node and reference state.
+Invalid input raises `CaseInputError` instead of being dropped. This covers misspelled or unknown observation names, another family's observations in a single-family call, and values such as `1`, `"true"` or `"positive"`. A case with observations from several families and no `family` key must be run with `run_v03_inference_all_families()`. Prior profiles must contain finite probabilities and must declare the model's root node and reference state. Input validation checks observation names and value domains and enforces the MD nested-duration constraint; it does not enforce every cross-observation consistency constraint, for example among BPPV maneuver findings.
 
 ## Evidence rules
 
@@ -117,7 +117,8 @@ https://github.com/ndongwoo/clinkbe
 
 Releases:
 
-- v0.3.3 (current): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.3
+- v0.3.4 (current): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.4
+- v0.3.3: https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.3
 - v0.3.2: https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.2
 - v0.3.1 (revised MD evidence rules): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.1
 - v0.3.0 (originally submitted version): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.0

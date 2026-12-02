@@ -11,7 +11,7 @@ from .prior_profiles import (
     prior_with_family_prevalence,
 )
 
-__version__ = "0.3.3"
+__version__ = "0.3.4"
 
 __all__ = [
     "run_v03_inference",

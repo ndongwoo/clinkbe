@@ -801,11 +801,13 @@ def _cpds_with_runtime_prior_overrides(
     root_state_prior: dict[str, float] | None = None,
 ) -> list[dict[str, Any]]:
     cpds = [dict(cpd) for cpd in design.get("graph", {}).get("cpds", [])]
-    if priors and root_state_prior:
+    if priors is not None and root_state_prior is not None:
         raise CpdInferenceError(
             "Specify either legacy disease-target priors or a direct root_state_prior, not both"
         )
-    if root_state_prior:
+    # ``is not None`` rather than truthiness: an empty prior is an invalid
+    # prior, not a request to fall back to the bundled root distribution.
+    if root_state_prior is not None:
         root_node = _root_node_from_design(design)
         if not root_node:
             raise CpdInferenceError("Design does not declare a root node for direct prior override")
@@ -825,12 +827,21 @@ def _cpds_with_runtime_prior_overrides(
             cpds[index] = new_cpd
             return cpds
         raise CpdInferenceError(f"Could not find declared root node {root_node!r} in graph CPDs")
-    if not priors:
+    if priors is None:
         return cpds
     policy = design.get("root_prior_from_disease_priors") or {}
     root_node = str(policy.get("root_node", ""))
     if not root_node:
-        return cpds
+        raise CpdInferenceError(
+            f"Legacy disease-target priors are not supported by {design.get('family', 'this model')!r}: "
+            "it has no root_prior_from_disease_priors mapping. Use prior_profile or root_state_prior."
+        )
+    try:
+        legacy_values = [float(value) for value in priors.values()]
+    except (TypeError, ValueError):
+        raise CpdInferenceError("Legacy disease-target priors must be numbers") from None
+    if not priors or not all(math.isfinite(value) and 0.0 <= value <= 1.0 for value in legacy_values):
+        raise CpdInferenceError("Legacy disease-target priors must be a non-empty set of finite values in [0, 1]")
     for index, cpd in enumerate(cpds):
         if _cpd_node_id(cpd) != root_node:
             continue
