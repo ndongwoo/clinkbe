@@ -125,6 +125,7 @@ Releases:
 
 Zenodo archive:
 
+- v0.3.4 (current): https://doi.org/10.5281/zenodo.24742552
 - v0.3.2: https://doi.org/10.5281/zenodo.24740313
 - v0.3.0 (originally submitted version): https://doi.org/10.5281/zenodo.22194098
 - All versions: https://doi.org/10.5281/zenodo.22194097
