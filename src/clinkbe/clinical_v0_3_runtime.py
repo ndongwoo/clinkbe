@@ -18,10 +18,11 @@ from importlib.resources import files as resource_files
 import os
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 from .cpd_inference import (
     CpdFamilyResult,
+    disableable_policy_rule_ids,
     infer_cpd_native_family,
 )
 from .prior_profiles import (
@@ -594,6 +595,7 @@ def run_v03_inference(
     use_illustrative_reference: bool = False,
     priors: dict[str, float] | None = None,
     knowledge_root: Path | None = None,
+    disabled_policy_rules: Iterable[str] = (),
 ) -> CpdFamilyResult:
     """Run CPD-native family inference against the v0.3 runtime for *case*.
 
@@ -615,6 +617,15 @@ def run_v03_inference(
     priors:
         Legacy disease-target prior overrides retained for backward compatibility.
         Publication analyses do not use this path.
+    disabled_policy_rules:
+        IDs of modeling-policy evidence rules to switch off for this run, e.g.
+        ``["md_exclude_negative_optional_tests"]`` to condition on negative
+        optional MD tests instead of excluding them. Structural correlation
+        rules cannot be disabled. Default: the released policy.
+
+    Exact inference and Bayes factors apply to the evidence retained after the
+    family's evidence rules; ``evidence_trace`` lists every excluded
+    observation with its ``rule_id`` and reason.
 
     Returns
     -------
@@ -654,6 +665,7 @@ def run_v03_inference(
         root_state_prior=resolved_root_prior,
         prior_provenance=provenance,
         validate_design=False,
+        disabled_policy_rules=disabled_policy_rules,
     )
 
 
@@ -664,11 +676,16 @@ def run_v03_inference_all_families(
     use_illustrative_reference: bool = False,
     priors: dict[str, float] | None = None,
     knowledge_root: Path | None = None,
+    disabled_policy_rules: Iterable[str] = (),
 ) -> dict[str, CpdFamilyResult]:
     """Run CPD-native inference for every v0.3 family that matches *case*.
 
     Returns a mapping from family_id to ``CpdFamilyResult``.
+    ``disabled_policy_rules`` is applied to each family that defines the
+    named rule.
     """
+    requested_disabled = set(disabled_policy_rules)
+    known_disableable: set[str] = set()
     root = Path(knowledge_root) if knowledge_root is not None else _v03_knowledge_path()
     root = root.resolve()
     results: dict[str, CpdFamilyResult] = {}
@@ -681,6 +698,8 @@ def run_v03_inference_all_families(
                 "discovered conflict artifact path(s)=<none>"
             ),
         )
+        family_rules = set(disableable_policy_rule_ids(runtime))
+        known_disableable |= family_rules
         observed = set(runtime.get("observed_evidence_nodes", []))
         case_keys = set(case.keys())
         if not (observed & case_keys):
@@ -717,8 +736,12 @@ def run_v03_inference_all_families(
             root_state_prior=root_prior,
             prior_provenance=provenance,
             validate_design=False,
+            disabled_policy_rules=requested_disabled & family_rules,
         )
         results[family_id] = result
+    unknown = requested_disabled - known_disableable
+    if unknown:
+        raise ValueError(f"Unknown or non-disableable policy rule(s): {sorted(unknown)}")
     return results
 
 

@@ -1,6 +1,6 @@
 {
   "family_id": "md_hydrops",
-  "clinical_version": "0.3.0",
+  "clinical_version": "0.3.1",
   "source_policy": "clinkbe_bppv_md_focused_policy",
   "artifact_role": "source_spec",
   "description": "Publication-focused Ménière disease source specification. Externally reported targets are definite and probable/early MD; auditory-only states remain internal competitors.",

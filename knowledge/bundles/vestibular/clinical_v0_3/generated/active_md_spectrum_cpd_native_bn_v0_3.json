@@ -2,7 +2,7 @@
   "family_id": "md_hydrops",
   "family": "md_hydrops",
   "cpd_design_id": "active_md_hydrops_cpd_native_bn_v0_3",
-  "clinical_version": "0.3.0",
+  "clinical_version": "0.3.1",
   "artifact_role": "generated_runtime",
   "source_spec_dir": "knowledge/bundles/vestibular/clinical_v0_3/families/md_hydrops",
   "source_policy": "clinkbe_bppv_md_focused_policy",
@@ -1563,6 +1563,8 @@
   ],
   "evidence_suppression_rules": [
     {
+      "rule_id": "md_suppress_md_episodic_vertigo_core",
+      "policy_class": "structural_correlation",
       "rule_type": "suppress_aggregate_when_specific_present",
       "aggregate_node": "md_episodic_vertigo_core",
       "specific_nodes": [
@@ -1572,6 +1574,8 @@
       "reason": "specific_md_episodic_vertigo_observations_supersede_aggregate_finding"
     },
     {
+      "rule_id": "md_suppress_md_definite_duration_pattern",
+      "policy_class": "structural_correlation",
       "rule_type": "suppress_aggregate_when_specific_present",
       "aggregate_node": "md_definite_duration_pattern",
       "specific_nodes": [
@@ -1580,6 +1584,8 @@
       "reason": "specific_definite_duration_observation_supersedes_aggregate_finding"
     },
     {
+      "rule_id": "md_suppress_md_probable_duration_pattern",
+      "policy_class": "structural_correlation",
       "rule_type": "suppress_aggregate_when_specific_present",
       "aggregate_node": "md_probable_duration_pattern",
       "specific_nodes": [
@@ -1588,6 +1594,8 @@
       "reason": "specific_probable_duration_observation_supersedes_aggregate_finding"
     },
     {
+      "rule_id": "md_suppress_unilateral_fluctuating_aural_symptom_pattern",
+      "policy_class": "structural_correlation",
       "rule_type": "suppress_aggregate_when_specific_present",
       "aggregate_node": "unilateral_fluctuating_aural_symptom_pattern",
       "specific_nodes": [
@@ -1599,6 +1607,8 @@
       "reason": "specific_aural_observations_supersede_aggregate_finding"
     },
     {
+      "rule_id": "md_suppress_low_mid_frequency_snhl_audiometry_pattern",
+      "policy_class": "structural_correlation",
       "rule_type": "suppress_aggregate_when_specific_present",
       "aggregate_node": "low_mid_frequency_snhl_audiometry_pattern",
       "specific_nodes": [
@@ -1608,6 +1618,8 @@
       "reason": "specific_low_tone_audiometry_observations_supersedes_aggregate_finding"
     },
     {
+      "rule_id": "md_suppress_supportive_md_hydrops_test_pattern",
+      "policy_class": "structural_correlation",
       "rule_type": "suppress_aggregate_when_specific_present",
       "aggregate_node": "supportive_md_hydrops_test_pattern",
       "specific_nodes": [
@@ -1618,6 +1630,8 @@
       "reason": "specific_hydrops_test_observations_supersedes_aggregate_finding"
     },
     {
+      "rule_id": "md_suppress_caloric_vhit_dissociation_pattern",
+      "policy_class": "structural_correlation",
       "rule_type": "suppress_aggregate_when_specific_present",
       "aggregate_node": "caloric_vhit_dissociation_pattern",
       "specific_nodes": [
@@ -1626,7 +1640,9 @@
       "reason": "specific_md_caloric_vhit_dissociation_observation_supersedes_aggregate_finding"
     },
     {
+      "rule_id": "md_exclude_negative_optional_tests",
       "rule_type": "suppress_observed_states",
+      "policy_class": "modeling_policy",
       "nodes": [
         "vemp_abnormality",
         "ecochg_abnormality",
@@ -1636,21 +1652,17 @@
       "states": [
         "no"
       ],
-      "reason": "negative_supportive_md_lab_or_dissociation_observation_is_no_update_in_posterior_layer"
+      "reason": "modeling_policy_negative_optional_md_test_excluded_before_inference_not_a_cpd_implied_neutral_result",
+      "rationale": "VEMP, electrocochleography, delayed-gadolinium hydrops MRI and caloric-vHIT dissociation are optional, non-criterion tests whose sensitivity for MD is limited and heterogeneous, so a negative result is not used to lower MD probability. This is a modeling policy: under the supplied CPDs a negative result is not neutral (its likelihood ratio is not 1). Exact inference and Bayes factors apply to the evidence retained after this exclusion. The rule can be disabled with disabled_policy_rules for sensitivity analysis."
     },
     {
-      "rule_type": "suppress_correlated_sibling_nodes_except_one",
-      "cluster_id": "md_nested_duration_threshold_cluster",
-      "cluster_nodes": [
-        "hx_attack_duration_20min_to_12h",
-        "hx_attack_duration_20min_to_24h"
-      ],
-      "priority_order": [
-        "hx_attack_duration_20min_to_12h",
-        "hx_attack_duration_20min_to_24h"
-      ],
-      "reason": "nested_md_duration_thresholds_share_one_underlying_attack_duration_observation_when_states_are_identical",
-      "apply_only_when_observed_states_same": true
+      "rule_id": "md_nested_attack_duration_windows",
+      "rule_type": "nested_window_observation_pair",
+      "policy_class": "structural_correlation",
+      "inner_node": "hx_attack_duration_20min_to_12h",
+      "outer_node": "hx_attack_duration_20min_to_24h",
+      "scope": "Both duration fields describe the same, typical vertigo attack. The 20 min-12 h window lies inside the 20 min-24 h window, so: inner yes implies outer yes (outer dropped); outer no implies inner no (inner dropped); inner no with outer yes places the attack between 12 and 24 h (both kept); inner yes with outer no is contradictory and the input is rejected. Attacks of different lengths should be summarized as the typical attack before entry.",
+      "reason": "nested_md_duration_window_implied_by_partner_observation"
     }
   ],
   "family_state_nodes": [

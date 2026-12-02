@@ -32,6 +32,7 @@ class CpdEvidenceItem:
     observed_state: str
     status: str
     reason: str = ""
+    rule_id: str = ""
 
 
 @dataclass(slots=True)
@@ -63,6 +64,9 @@ class CpdFamilyResult:
     reference_state: str = "none"
     state_bayes_factors_vs_reference: dict[str, float] = field(default_factory=dict)
     prior_provenance: dict[str, Any] = field(default_factory=dict)
+    # Modeling-policy rules that the caller switched off for this run (e.g. for
+    # a sensitivity analysis).  Empty for the released default policy.
+    disabled_policy_rules: list[str] = field(default_factory=list)
 
 
 class CpdInferenceError(ValueError):
@@ -342,10 +346,57 @@ def _enumerate_marginals(
     return total, marginals
 
 
+MODELING_POLICY_CLASS = "modeling_policy"
+
+
+def disableable_policy_rule_ids(design: dict[str, Any]) -> list[str]:
+    """Return the IDs of rules that express a modeling policy and may be disabled.
+
+    Structural correlation rules (aggregate/specific, nested windows) prevent
+    the same clinical event from being counted twice and are never disableable.
+    Rules tagged ``policy_class == "modeling_policy"`` (for example, excluding
+    selected negative optional tests) are a deliberate choice rather than a
+    consequence of the CPDs, so callers may switch them off to see what full
+    conditioning on all recorded evidence would give.
+    """
+
+    return [
+        str(rule["rule_id"])
+        for rule in design.get("evidence_suppression_rules", []) or []
+        if rule.get("rule_id") and rule.get("policy_class") == MODELING_POLICY_CLASS
+    ]
+
+
+def _check_disabled_policy_rules(design: dict[str, Any], disabled: Iterable[str]) -> frozenset[str]:
+    requested = frozenset(str(item) for item in disabled)
+    allowed = set(disableable_policy_rule_ids(design))
+    unknown = sorted(requested - allowed)
+    if unknown:
+        raise ValueError(
+            f"Cannot disable rule(s) {unknown} for family {design.get('family')!r}; "
+            f"only modeling-policy rules can be disabled: {sorted(allowed)}"
+        )
+    return requested
+
+
+def _observed_state(observed_values: dict[str, Any], node_states: dict[str, list[str]], node: str) -> str:
+    """Return the normalized observed state of *node*, or ``unknown``."""
+
+    if node not in node_states:
+        return "unknown"
+    state = _normalize_state(observed_values.get(node, "unknown"))
+    return state if state in node_states[node] else "unknown"
+
+
 def _suppressed_observed_evidence_nodes(
-    design: dict[str, Any], observed_values: dict[str, Any], node_states: dict[str, list[str]]
-) -> dict[str, str]:
+    design: dict[str, Any],
+    observed_values: dict[str, Any],
+    node_states: dict[str, list[str]],
+    disabled_rule_ids: frozenset[str] = frozenset(),
+) -> dict[str, tuple[str, str]]:
     """Return observed evidence nodes suppressed by generic design-level policies.
+
+    The result maps each suppressed node to ``(reason, rule_id)``.
 
     This is intentionally small and family-agnostic.  Some modules contain a
     broad aggregate raw observation plus more specific child observations.  In
@@ -353,9 +404,33 @@ def _suppressed_observed_evidence_nodes(
     double-counting problem that CPD-native migration is meant to reduce.
     """
 
-    suppressed: dict[str, str] = {}
+    suppressed_reasons: dict[str, str] = {}
+    suppressed: dict[str, tuple[str, str]] = {}
     for rule in design.get("evidence_suppression_rules", []) or []:
         rule_type = str(rule.get("rule_type", ""))
+        rule_id = str(rule.get("rule_id", ""))
+        if rule_id and rule_id in disabled_rule_ids:
+            continue
+        # Each branch below records reasons in ``suppressed_reasons``; they are
+        # tagged with this rule's ID once the branch finishes.
+        before = dict(suppressed_reasons)
+        _apply_suppression_rule(rule, rule_type, observed_values, node_states, suppressed_reasons)
+        for node, reason in suppressed_reasons.items():
+            if before.get(node) != reason:
+                suppressed[node] = (reason, rule_id)
+    return suppressed
+
+
+def _apply_suppression_rule(
+    rule: dict[str, Any],
+    rule_type: str,
+    observed_values: dict[str, Any],
+    node_states: dict[str, list[str]],
+    suppressed: dict[str, str],
+) -> None:
+    # The branches below predate this helper and end with ``continue``; the
+    # single-pass loop keeps that control flow unchanged ("stop this rule").
+    for _once in (None,):
         if rule_type == "suppress_aggregate_when_specific_present":
             aggregate = str(rule.get("aggregate_node", ""))
             if not aggregate:
@@ -480,7 +555,55 @@ def _suppressed_observed_evidence_nodes(
                     suppressed[node] = reason
             continue
 
-    return suppressed
+        if rule_type == "nested_window_observation_pair":
+            _apply_nested_window_pair(rule, observed_values, node_states, suppressed)
+            continue
+
+
+class EvidenceConflictError(CpdInferenceError):
+    """Raised when observations that describe the same event contradict each other."""
+
+
+def _apply_nested_window_pair(
+    rule: dict[str, Any],
+    observed_values: dict[str, Any],
+    node_states: dict[str, list[str]],
+    suppressed: dict[str, str],
+) -> None:
+    """Keep only the informative member of a nested pair of window observations.
+
+    ``inner_node`` asks whether a quantity lies in a narrow window and
+    ``outer_node`` asks about a wider window that contains it (for example,
+    attack duration 20 min-12 h inside 20 min-24 h).  When both describe the
+    same event, a positive inner answer implies a positive outer answer, and a
+    negative outer answer implies a negative inner answer.  The implied answer
+    adds no information, so it is dropped:
+
+    * inner yes, outer yes -> keep inner (same result as entering inner yes alone)
+    * inner no,  outer no  -> keep outer (same result as entering outer no alone)
+    * inner no,  outer yes -> keep both (together they place the value between
+      the two windows; neither is implied by the other)
+    * inner yes, outer no  -> logically impossible for the same event; rejected
+    """
+
+    inner = str(rule["inner_node"])
+    outer = str(rule["outer_node"])
+    inner_state = _observed_state(observed_values, node_states, inner)
+    outer_state = _observed_state(observed_values, node_states, outer)
+    if inner_state == "unknown" or outer_state == "unknown":
+        return
+    reason = str(rule.get("reason", "nested_window_observation_implied_by_partner"))
+    if inner_state == "yes" and outer_state == "yes":
+        suppressed[outer] = reason + ":outer_yes_implied_by_inner_yes"
+    elif inner_state == "no" and outer_state == "no":
+        suppressed[inner] = reason + ":inner_no_implied_by_outer_no"
+    elif inner_state == "yes" and outer_state == "no":
+        raise EvidenceConflictError(
+            f"Contradictory nested observations for the same event: {inner}=yes but {outer}=no "
+            f"(rule {rule.get('rule_id', '')!r}). The narrower window lies inside the wider one, "
+            "so a value inside the narrower window cannot fall outside the wider window. "
+            "Correct the input or enter the doubtful field as unknown."
+        )
 
 
 def _virtual_observed_evidence_nodes(
@@ -496,10 +619,15 @@ def _virtual_observed_evidence_nodes(
     return []
 
 def _consumed_evidence(
-    design: dict[str, Any], observed_values: dict[str, Any], node_states: dict[str, list[str]]
+    design: dict[str, Any],
+    observed_values: dict[str, Any],
+    node_states: dict[str, list[str]],
+    disabled_rule_ids: frozenset[str] = frozenset(),
 ) -> tuple[dict[str, str], list[CpdEvidenceItem]]:
     observed_node_ids = set(design.get("observed_evidence_nodes") or node_states.keys())
-    suppressed_nodes = _suppressed_observed_evidence_nodes(design, observed_values, node_states)
+    suppressed_nodes = _suppressed_observed_evidence_nodes(
+        design, observed_values, node_states, disabled_rule_ids
+    )
     evidence: dict[str, str] = {}
     trace: list[CpdEvidenceItem] = []
     for node in sorted(observed_node_ids):
@@ -523,7 +651,8 @@ def _consumed_evidence(
                     node=node,
                     observed_state=state,
                     status="ignored",
-                    reason=suppressed_nodes[node],
+                    reason=suppressed_nodes[node][0],
+                    rule_id=suppressed_nodes[node][1],
                 )
             )
             continue
@@ -866,13 +995,22 @@ def infer_cpd_native_family(
     prior_provenance: dict[str, Any] | None = None,
     max_assignments: int = 2_000_000,
     validate_design: bool = True,
+    disabled_policy_rules: Iterable[str] = (),
 ) -> CpdFamilyResult:
     """Run exact enumeration for one family-scoped CPD-native design.
 
     This deliberately does not depend on disease-specific labels or rules
     family.  A family-specific JSON design declares nodes, CPDs, evidence nodes,
     and posterior projections.
+
+    Exact inference conditions on the *retained* evidence, i.e. the
+    observations left after the family's evidence-suppression rules have been
+    applied.  ``disabled_policy_rules`` switches off named modeling-policy
+    rules (see :func:`disableable_policy_rule_ids`) so that the same
+    observations can be conditioned on in full.
     """
+
+    disabled_rule_ids = _check_disabled_policy_rules(design, disabled_policy_rules)
 
     if validate_design:
         validate_cpd_native_design(design)
@@ -887,7 +1025,7 @@ def infer_cpd_native_family(
     if validate_design:
         validate_cpd_native_design(design_for_runtime)
 
-    evidence, trace = _consumed_evidence(design, observed_values, full_node_states)
+    evidence, trace = _consumed_evidence(design, observed_values, full_node_states, disabled_rule_ids)
     active_nodes = _enumeration_node_set(design, runtime_cpds, evidence)
     node_states = {node: full_node_states[node] for node in active_nodes}
     cpds = [cpd for cpd in runtime_cpds if _cpd_node_id(cpd) in active_nodes]
@@ -1020,6 +1158,7 @@ def infer_cpd_native_family(
         reference_state=reference_state,
         state_bayes_factors_vs_reference=state_bayes_factors,
         prior_provenance=dict(prior_provenance or {}),
+        disabled_policy_rules=sorted(disabled_rule_ids),
     )
 
 

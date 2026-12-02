@@ -1,4 +1,4 @@
-# ClinKBE v0.3.0
+# ClinKBE v0.3.1
 
 ClinKBE is a compact Python implementation of family-scoped generative Bayesian clinical Knowledge Objects. This software-only release contains two focused models:
 
@@ -18,6 +18,13 @@ python examples/run_examples.py
 ```
 
 The examples use synthetic inputs only.
+
+Installation builds with `setuptools>=77`, which pip normally fetches automatically. ClinKBE has no runtime dependencies, so on an offline machine with older build tools you can run it from source without installing:
+
+```bash
+PYTHONPATH=src pytest -q
+PYTHONPATH=src python examples/run_examples.py
+```
 
 ## Prior handling
 
@@ -73,6 +80,23 @@ pytest -q
 ```
 
 The `generated/` directory contains the executable CPD-native family artifacts used by the runtime.
+
+## Evidence rules
+
+Exact inference conditions on the observations that remain after each family's evidence rules in `correlation_policy.json`. Each observation that a rule excludes appears in `result.evidence_trace` with status `ignored` and the excluding `rule_id`.
+
+- **Structural correlation rules** prevent one clinical event from being counted twice. For example, aggregate findings are dropped when specific findings are present. The nested MD attack-duration windows work as follows:
+  - 20 min–12 h yes implies 20 min–24 h yes;
+  - 20 min–24 h no implies 20 min–12 h no;
+  - the contradictory pair (12 h yes, 24 h no) is rejected.
+
+  These rules cannot be disabled.
+- **Modeling-policy rules** are deliberate choices, not consequences of the CPDs. In the MD family, `md_exclude_negative_optional_tests` excludes negative results for `vemp_abnormality`, `ecochg_abnormality`, `delayed_gad_mri_eh_ple` and `vhit_caloric_dissociation_md_like`. These optional tests are not sensitive enough to rule out MD. Under the CPDs, however, a negative result is not neutral. To condition on it instead, pass:
+
+```python
+run_v03_inference(case, use_illustrative_reference=True,
+                  disabled_policy_rules=["md_exclude_negative_optional_tests"])
+```
 
 ## Scope and clinical use
 

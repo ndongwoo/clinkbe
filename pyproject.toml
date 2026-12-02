@@ -1,16 +1,17 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "clinkbe"
-version = "0.3.0"
+version = "0.3.1"
 description = "Family-scoped generative Bayesian clinical Knowledge Objects"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 authors = [
   {name = "Dong Woo Nam", email = "ndongwoo@gmail.com"},
+  {name = "Young-Seok Choi"},
   {name = "Ja-Won Koo"}
 ]
 keywords = [
