@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.1 — unreleased
+## 0.3.1 — 2026-12-02
 
 Revisions in response to peer review. The four published synthetic examples and their Bayes factors are unchanged.
 

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use ClinKBE, please cite this software release."
 title: "ClinKBE"
 version: "0.3.1"
-date-released: "2026-08-31"
+date-released: "2026-12-02"
 authors:
   - family-names: "Nam"
     given-names: "Dong Woo"
