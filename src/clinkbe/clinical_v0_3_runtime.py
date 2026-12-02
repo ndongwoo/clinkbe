@@ -780,9 +780,11 @@ def extract_v03_family_inference(
                     "observed_state": e.observed_state,
                     "status": e.status,
                     "reason": e.reason,
+                    "rule_id": e.rule_id,
                 }
                 for e in result.evidence_trace
             ],
+            "disabled_policy_rules": list(result.disabled_policy_rules),
             "graph_prior_marginals": dict(result.graph_prior_marginals),
             "graph_posterior_marginals": dict(result.graph_posterior_marginals),
             "normalizing_constant": result.normalizing_constant,

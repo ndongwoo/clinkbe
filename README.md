@@ -1,4 +1,4 @@
-# ClinKBE v0.3.1
+# ClinKBE v0.3.2
 
 ClinKBE is a compact Python implementation of family-scoped generative Bayesian clinical Knowledge Objects. This software-only release contains two focused models:
 
@@ -91,7 +91,7 @@ Exact inference conditions on the observations that remain after each family's e
   - the contradictory pair (12 h yes, 24 h no) is rejected.
 
   These rules cannot be disabled.
-- **Modeling-policy rules** are deliberate choices, not consequences of the CPDs. In the MD family, `md_exclude_negative_optional_tests` excludes negative results for `vemp_abnormality`, `ecochg_abnormality`, `delayed_gad_mri_eh_ple` and `vhit_caloric_dissociation_md_like`. These optional tests are not sensitive enough to rule out MD. Under the CPDs, however, a negative result is not neutral. To condition on it instead, pass:
+- **Modeling-policy rules** are deliberate choices, not consequences of the CPDs. In the MD family, `md_exclude_negative_optional_tests` excludes negative results for `vemp_abnormality`, `ecochg_abnormality`, `delayed_gad_mri_eh_ple` and `vhit_caloric_dissociation_md_like`. These optional tests are not sensitive enough to rule out MD. Under the CPDs, however, a negative result is not neutral. To include these negative results in the retained evidence instead (structural correlation rules still apply), pass:
 
 ```python
 run_v03_inference(case, use_illustrative_reference=True,
@@ -107,11 +107,16 @@ The numerical CPDs and bundled reference prior have not been calibrated from pat
 GitHub repository:
 https://github.com/ndongwoo/clinkbe
 
-Version 0.3.0 release:
-https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.0
+Releases:
 
-Archived software release:
-https://doi.org/10.5281/zenodo.22194098
+- v0.3.2 (current): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.2
+- v0.3.1 (revised MD evidence rules): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.1
+- v0.3.0 (originally submitted version): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.0
+
+Zenodo archive:
+
+- v0.3.0: https://doi.org/10.5281/zenodo.22194098
+- Later versions are listed on the same Zenodo record under "Versions".
 
 ## License
 

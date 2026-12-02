@@ -17,6 +17,7 @@ from pathlib import Path
 import pytest
 
 from clinkbe.clinical_v0_3_runtime import (
+    extract_v03_family_inference,
     load_v03_runtime,
     run_v03_inference,
     run_v03_inference_all_families,
@@ -172,6 +173,24 @@ def test_md_rule_disabled_for_bppv_only_case_is_accepted():
         disabled_policy_rules=[NEGATIVE_POLICY_RULE],
     )
     assert set(results) == {"bppv"}
+
+
+def test_exported_result_keeps_rule_ids_and_disabled_policies():
+    """The dict export must carry enough to tell which evidence rules were applied."""
+
+    released = extract_v03_family_inference({"md_hydrops": md({"vemp_abnormality": "no", OUTER: "no", INNER: "no"})})
+    family = released["md_hydrops"]
+    exported = {item["node"]: item for item in family["evidence_trace"]}
+    assert exported["vemp_abnormality"]["rule_id"] == NEGATIVE_POLICY_RULE
+    assert exported[INNER]["rule_id"] == "md_nested_attack_duration_windows"
+    assert exported[OUTER]["rule_id"] == ""
+    assert family["disabled_policy_rules"] == []
+
+    full = extract_v03_family_inference(
+        {"md_hydrops": md({"vemp_abnormality": "no"}, disabled_policy_rules=[NEGATIVE_POLICY_RULE])}
+    )
+    assert full["md_hydrops"]["disabled_policy_rules"] == [NEGATIVE_POLICY_RULE]
+    assert full["md_hydrops"]["evidence_trace"][0]["status"] == "consumed"
 
 
 # ---------------------------------------------------------------------------

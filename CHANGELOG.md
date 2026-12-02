@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 — 2026-12-02
+
+- `extract_v03_family_inference()` now exports each evidence-trace item's `rule_id` and the run's `disabled_policy_rules`, so a saved dictionary result records which evidence rules were applied. Inference results are unchanged.
+- README: the archive section lists each release and its Zenodo record, and the evidence-rules section states that disabling the negative-test policy keeps structural correlation rules.
+- No knowledge, CPD, or runtime model changes; MD remains `clinical_version` 0.3.1.
+
 ## 0.3.1 — 2026-12-02
 
 Revisions in response to peer review. The four published synthetic examples and their Bayes factors are unchanged.
