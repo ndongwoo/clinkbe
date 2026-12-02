@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.3 — 2026-12-02
+
+Input-validation and evidence-rule cleanup. The four published synthetic examples and their Bayes factors are unchanged.
+
+- **Invalid input is rejected, not dropped.** These now raise `CaseInputError`, so a result can never silently omit something the user entered:
+  - unknown or misspelled observation names, including internal aggregate/pattern nodes and another family's observations in a single-family call (the error names the owning family);
+  - values that are not a state of the node (`1`, `"true"`, `"y"`, `"positive"`, lists).
+
+  Unknown spellings are now matched case-insensitively (`N/A`, `Not_Tested`) and are treated as omitted.
+- **Ambiguous family detection is rejected.** `run_v03_inference` without `family` on a case with observations from several families previously used only the first family. It now raises an error pointing to `run_v03_inference_all_families`.
+- **Prior validation.**
+  - NaN, infinite and non-numeric probabilities are rejected; a NaN probability previously passed validation and produced NaN posteriors.
+  - A prior profile's `root_node` and `reference_state` must match the model.
+- **Bayes factors that cannot be computed are reported.** States whose Bayes factor cannot be computed from prior and posterior odds (for example, a zero prior gives 0/0) are listed in `CpdFamilyResult.bayes_factor_unavailable` with the reason, instead of being omitted silently.
+- `disabled_policy_rules` must be a list; a bare string raises `TypeError`.
+- **Inactive evidence rules removed.** Seven MD and two BPPV aggregate-suppression rules referred to internal aggregate/pattern nodes. Those nodes are not accepted inputs, so the rules could not affect any result. The rules are removed, and the build now rejects any evidence rule that references a node other than an accepted raw observation. Related findings remain modeled through shared latent parents. BPPV and MD source specifications are now `clinical_version` 0.3.3.
+- Added `tests/test_input_validation.py`.
+
 ## 0.3.2 — 2026-12-02
 
 - `extract_v03_family_inference()` now exports each evidence-trace item's `rule_id` and the run's `disabled_policy_rules`, so a saved dictionary result records which evidence rules were applied. Inference results are unchanged.

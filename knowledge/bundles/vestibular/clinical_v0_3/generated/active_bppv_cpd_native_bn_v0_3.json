@@ -2,7 +2,7 @@
   "family_id": "bppv",
   "family": "bppv",
   "cpd_design_id": "active_bppv_cpd_native_bn_v0_3",
-  "clinical_version": "0.3.0",
+  "clinical_version": "0.3.3",
   "artifact_role": "generated_runtime",
   "source_spec_dir": "knowledge/bundles/vestibular/clinical_v0_3/families/bppv",
   "source_policy": "clinkbe_bppv_md_focused_policy",
@@ -721,30 +721,7 @@
     "horizontal_apogeotropic_nystagmus",
     "positional_vertigo_without_visible_nystagmus"
   ],
-  "evidence_suppression_rules": [
-    {
-      "rule_type": "suppress_node_unless_any_specific_present",
-      "node": "typical_positional_history",
-      "specific_nodes": [
-        "hx_positional_trigger"
-      ],
-      "specific_states": [
-        "yes"
-      ],
-      "reason": "typical_positional_history_is_not_standalone_posterior_evidence"
-    },
-    {
-      "rule_type": "suppress_node_unless_any_specific_present",
-      "node": "subjective_bppv_pattern",
-      "specific_nodes": [
-        "positional_vertigo_without_visible_nystagmus"
-      ],
-      "specific_states": [
-        "yes"
-      ],
-      "reason": "subjective_bppv_pattern_is_not_standalone_posterior_evidence"
-    }
-  ],
+  "evidence_suppression_rules": [],
   "family_state_nodes": [
     {
       "id": "bppv_family_state",

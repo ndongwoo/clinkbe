@@ -1,6 +1,6 @@
 {
   "family_id": "bppv",
-  "clinical_version": "0.3.0",
+  "clinical_version": "0.3.3",
   "cpds": [
     {
       "id": "cpd_bppv_family_state_root",

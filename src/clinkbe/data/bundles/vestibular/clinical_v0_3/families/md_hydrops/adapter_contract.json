@@ -1,6 +1,6 @@
 {
   "family_id": "md_hydrops",
-  "clinical_version": "0.3.1",
+  "clinical_version": "0.3.3",
   "source_contracts": {
     "clinical_history_vertigo": {
       "allowed_outputs": [

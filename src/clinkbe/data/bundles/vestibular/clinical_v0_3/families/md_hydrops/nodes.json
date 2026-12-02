@@ -1,6 +1,6 @@
 {
   "family_id": "md_hydrops",
-  "clinical_version": "0.3.1",
+  "clinical_version": "0.3.3",
   "nodes": [
     {
       "id": "md_spectrum_family_state",

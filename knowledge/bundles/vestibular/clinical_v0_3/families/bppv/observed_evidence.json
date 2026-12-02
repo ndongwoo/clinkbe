@@ -1,6 +1,6 @@
 {
   "family_id": "bppv",
-  "clinical_version": "0.3.0",
+  "clinical_version": "0.3.3",
   "observed_evidence_nodes": [
     "hx_positional_trigger",
     "dh_torsional_upbeating_nystagmus",

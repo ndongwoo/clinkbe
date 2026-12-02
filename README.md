@@ -1,4 +1,4 @@
-# ClinKBE v0.3.2
+# ClinKBE v0.3.3
 
 ClinKBE is a compact Python implementation of family-scoped generative Bayesian clinical Knowledge Objects. This software-only release contains two focused models:
 
@@ -81,17 +81,25 @@ pytest -q
 
 The `generated/` directory contains the executable CPD-native family artifacts used by the runtime.
 
+## Case input
+
+A case is a dictionary of raw observations, plus the optional metadata keys `case_id` and `family`. Each observation takes `yes`, `no` or an unknown value (`unknown`, `N/A`, `not_tested`, empty string or `None`). Values are case-insensitive, and Python `True`/`False` are accepted. Only the family's declared raw observations are accepted; internal aggregate or pattern nodes cannot be entered.
+
+Invalid input raises `CaseInputError` instead of being dropped. This covers misspelled or unknown observation names, another family's observations in a single-family call, and values such as `1`, `"true"` or `"positive"`. A case with observations from several families and no `family` key must be run with `run_v03_inference_all_families()`. Prior profiles must contain finite probabilities and must declare the model's root node and reference state.
+
 ## Evidence rules
 
 Exact inference conditions on the observations that remain after each family's evidence rules in `correlation_policy.json`. Each observation that a rule excludes appears in `result.evidence_trace` with status `ignored` and the excluding `rule_id`.
 
-- **Structural correlation rules** prevent one clinical event from being counted twice. For example, aggregate findings are dropped when specific findings are present. The nested MD attack-duration windows work as follows:
+Related findings, such as several nystagmus features from one maneuver, are modeled through shared latent parents in the graph, so they need no input rule. Evidence rules apply only to accepted raw observations, and the build rejects a rule that references any other node.
+
+- **Structural correlation rule:** the nested MD attack-duration windows describe the same, typical attack, so one answer can imply the other. The rule works as follows:
   - 20 min–12 h yes implies 20 min–24 h yes;
   - 20 min–24 h no implies 20 min–12 h no;
   - the contradictory pair (12 h yes, 24 h no) is rejected.
 
-  These rules cannot be disabled.
-- **Modeling-policy rules** are deliberate choices, not consequences of the CPDs. In the MD family, `md_exclude_negative_optional_tests` excludes negative results for `vemp_abnormality`, `ecochg_abnormality`, `delayed_gad_mri_eh_ple` and `vhit_caloric_dissociation_md_like`. These optional tests are not sensitive enough to rule out MD. Under the CPDs, however, a negative result is not neutral. To include these negative results in the retained evidence instead (structural correlation rules still apply), pass:
+  This rule cannot be disabled.
+- **Modeling-policy rules** are deliberate choices, not consequences of the CPDs. In the MD family, `md_exclude_negative_optional_tests` excludes negative results for `vemp_abnormality`, `ecochg_abnormality`, `delayed_gad_mri_eh_ple` and `vhit_caloric_dissociation_md_like`. These optional tests are not sensitive enough to rule out MD. Under the CPDs, however, a negative result is not neutral. To include these negative results in the retained evidence instead (the nested-duration rule still applies), pass:
 
 ```python
 run_v03_inference(case, use_illustrative_reference=True,
@@ -109,13 +117,14 @@ https://github.com/ndongwoo/clinkbe
 
 Releases:
 
-- v0.3.2 (current): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.2
+- v0.3.3 (current): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.3
+- v0.3.2: https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.2
 - v0.3.1 (revised MD evidence rules): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.1
 - v0.3.0 (originally submitted version): https://github.com/ndongwoo/clinkbe/releases/tag/v0.3.0
 
 Zenodo archive:
 
-- v0.3.2 (current): https://doi.org/10.5281/zenodo.24740313
+- v0.3.2: https://doi.org/10.5281/zenodo.24740313
 - v0.3.0 (originally submitted version): https://doi.org/10.5281/zenodo.22194098
 - All versions: https://doi.org/10.5281/zenodo.22194097
 

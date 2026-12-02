@@ -21,11 +21,13 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .cpd_inference import (
+    CaseInputError,
     CpdFamilyResult,
     disableable_policy_rule_ids,
     infer_cpd_native_family,
 )
 from .prior_profiles import (
+    PriorProfileError,
     family_prior_metadata,
     family_root_state_prior,
     load_prior_profile,
@@ -527,39 +529,86 @@ def load_v03_runtime(
     )
 
 
+# Case keys that describe the case rather than observations.
+CASE_METADATA_KEYS = frozenset({"case_id", "family"})
+
+
+def _all_v03_runtimes(root: Path) -> list[dict[str, Any]]:
+    runtimes = []
+    for record in _discover_v03_runtime_records(root):
+        runtimes.append(
+            _load_json_artifact(
+                record["expected_path"],
+                context=(
+                    f"family ID={record['family_id']!r}; manifest path={record['manifest_path']}; "
+                    f"expected artifact path={record['expected_path']}; "
+                    "discovered conflict artifact path(s)=<none>"
+                ),
+            )
+        )
+    return runtimes
+
+
+def _observation_keys(case: dict[str, Any]) -> set[str]:
+    return {str(key) for key in case} - CASE_METADATA_KEYS
+
+
+def _check_case_keys(case: dict[str, Any], accepted: set[str], runtimes: list[dict[str, Any]], scope: str) -> None:
+    """Reject observation names that the selected family (or families) cannot use."""
+
+    unknown = sorted(_observation_keys(case) - accepted)
+    if not unknown:
+        return
+    owners = {
+        key: sorted(
+            str(rt.get("family_id", rt.get("family")))
+            for rt in runtimes
+            if key in set(rt.get("observed_evidence_nodes", []))
+        )
+        for key in unknown
+    }
+    details = [f"{key} (belongs to {', '.join(owners[key])})" if owners[key] else key for key in unknown]
+    raise CaseInputError(
+        f"Unrecognized observation name(s) for {scope}: {', '.join(details)}. "
+        f"Accepted names are the family's raw observations plus {sorted(CASE_METADATA_KEYS)}."
+    )
+
+
 def load_v03_runtime_for_case(
     case: dict[str, Any],
     knowledge_root: Path | None = None,
 ) -> dict[str, Any]:
     """Load the v0.3 runtime that matches the family declared in *case*.
 
-    The *case* dict may contain a ``family`` key.  If not, the function
-    falls back to inspecting the case keys against known family patterns.
+    The *case* dict may contain a ``family`` key.  If not, the family is
+    inferred from the observation names; a case whose names match more than
+    one family is rejected (use :func:`run_v03_inference_all_families`).
+    Observation names that the selected family does not accept are rejected
+    rather than ignored.
     """
     root = Path(knowledge_root) if knowledge_root is not None else _v03_knowledge_path()
     root = root.resolve()
+    runtimes = _all_v03_runtimes(root)
     family = case.get("family")
     if family:
-        return load_v03_runtime(family, root)
+        runtime = load_v03_runtime(family, root)
+        _check_case_keys(case, set(runtime.get("observed_evidence_nodes", [])), runtimes, f"family {family!r}")
+        return runtime
 
-    # Fallback: try to infer family from case keys using the same manifest
-    # discovery and validation path as direct and all-family loading.
-    case_keys = set(case.keys())
-    for record in _discover_v03_runtime_records(root):
-        runtime = _load_json_artifact(
-            record["expected_path"],
-            context=(
-                f"family ID={record['family_id']!r}; manifest path={record['manifest_path']}; "
-                f"expected artifact path={record['expected_path']}; "
-                "discovered conflict artifact path(s)=<none>"
-            ),
+    case_keys = _observation_keys(case)
+    matches = [rt for rt in runtimes if set(rt.get("observed_evidence_nodes", [])) & case_keys]
+    if len(matches) > 1:
+        names = sorted(str(rt.get("family_id")) for rt in matches)
+        raise CaseInputError(
+            f"Case contains observations for several families {names}. Pass 'family' to choose one, "
+            "or use run_v03_inference_all_families() to infer each family."
         )
-        observed = set(runtime.get("observed_evidence_nodes", []))
-        if observed & case_keys:
-            return runtime
-    raise KeyError(
-        "Could not determine v0.3 family for case with keys: " f"{sorted(case_keys)[:10]}"
-    )
+    if not matches:
+        _check_case_keys(case, set(), runtimes, "any family")
+        raise CaseInputError("Case contains no observations; pass 'family' to run on the prior alone.")
+    runtime = matches[0]
+    _check_case_keys(case, set(runtime.get("observed_evidence_nodes", [])), runtimes, f"family {runtime.get('family_id')!r}")
+    return runtime
 
 
 # ------------------------------------------------------------------
@@ -579,7 +628,16 @@ def _resolve_family_prior_profile(
     """
     profile = prior_profile if isinstance(prior_profile, dict) else load_prior_profile(prior_profile)
     family_id = str(design.get("family_id", design.get("family", "")))
-    return family_root_state_prior(profile, family_id), family_prior_metadata(profile, family_id)
+    metadata = family_prior_metadata(profile, family_id)
+    spec = design.get("prior_profile_spec") or {}
+    for key in ("root_node", "reference_state"):
+        expected = spec.get(key)
+        if expected is not None and str(metadata.get(key)) != str(expected):
+            raise PriorProfileError(
+                f"Prior profile {metadata.get('profile_id')!r} declares {key}={metadata.get(key)!r} for family "
+                f"{family_id!r}, but the model uses {expected!r}"
+            )
+    return family_root_state_prior(profile, family_id), metadata
 
 
 # ------------------------------------------------------------------
@@ -684,8 +742,17 @@ def run_v03_inference_all_families(
     ``disabled_policy_rules`` is applied to each family that defines the
     named rule.
     """
+    if isinstance(disabled_policy_rules, (str, bytes)):
+        raise TypeError("disabled_policy_rules must be a list of rule IDs, not a single string")
     requested_disabled = set(disabled_policy_rules)
     known_disableable: set[str] = set()
+    all_runtimes = _all_v03_runtimes(Path(knowledge_root).resolve() if knowledge_root is not None else _v03_knowledge_path().resolve())
+    _check_case_keys(
+        case,
+        {node for rt in all_runtimes for node in rt.get("observed_evidence_nodes", [])},
+        all_runtimes,
+        "any family",
+    )
     root = Path(knowledge_root) if knowledge_root is not None else _v03_knowledge_path()
     root = root.resolve()
     results: dict[str, CpdFamilyResult] = {}
@@ -785,6 +852,8 @@ def extract_v03_family_inference(
                 for e in result.evidence_trace
             ],
             "disabled_policy_rules": list(result.disabled_policy_rules),
+            "state_bayes_factors_vs_reference": dict(result.state_bayes_factors_vs_reference),
+            "bayes_factor_unavailable": dict(result.bayes_factor_unavailable),
             "graph_prior_marginals": dict(result.graph_prior_marginals),
             "graph_posterior_marginals": dict(result.graph_posterior_marginals),
             "normalizing_constant": result.normalizing_constant,

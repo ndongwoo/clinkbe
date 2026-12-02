@@ -1,6 +1,6 @@
 {
   "family_id": "bppv",
-  "clinical_version": "0.3.0",
+  "clinical_version": "0.3.3",
   "source_policy": "clinkbe_bppv_md_focused_policy",
   "artifact_role": "source_spec",
   "description": "Publication-focused BPPV source specification with shared maneuver-response parents for correlated Dix-Hallpike and roll-test observations.",

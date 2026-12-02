@@ -9,6 +9,7 @@ population in which the model is deployed.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -37,7 +38,12 @@ def load_prior_profile(path: Path | str | None = None) -> dict[str, Any]:
 def validate_state_distribution(state_probabilities: dict[str, Any]) -> dict[str, float]:
     if not isinstance(state_probabilities, dict) or not state_probabilities:
         raise PriorProfileError("state_probabilities must be a non-empty object")
-    probs = {str(k): float(v) for k, v in state_probabilities.items()}
+    try:
+        probs = {str(k): float(v) for k, v in state_probabilities.items()}
+    except (TypeError, ValueError) as exc:
+        raise PriorProfileError(f"prior probabilities must be numbers: {exc}") from None
+    if not all(math.isfinite(v) for v in probs.values()):
+        raise PriorProfileError("prior probabilities must be finite numbers (NaN and infinity are not allowed)")
     if any(v < 0 or v > 1 for v in probs.values()):
         raise PriorProfileError("prior probabilities must lie in [0, 1]")
     total = sum(probs.values())

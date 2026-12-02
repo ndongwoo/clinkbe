@@ -67,22 +67,62 @@ class CpdFamilyResult:
     # Modeling-policy rules that the caller switched off for this run (e.g. for
     # a sensitivity analysis).  Empty for the released default policy.
     disabled_policy_rules: list[str] = field(default_factory=list)
+    # Root states whose Bayes factor cannot be computed from prior and
+    # posterior odds (e.g. a zero prior gives 0/0), with the reason.
+    bayes_factor_unavailable: dict[str, str] = field(default_factory=dict)
 
 
 class CpdInferenceError(ValueError):
     """Raised when a CPD-native family design is invalid or not inferable."""
 
 
+class CaseInputError(ValueError):
+    """Raised when a case contains unrecognized observation names or values."""
+
+
+def validate_case_values(design: dict[str, Any], observed_values: dict[str, Any]) -> None:
+    """Reject values that are not a state of their observation node.
+
+    Accepted values are the node's states (``yes``/``no``), booleans, and the
+    unknown spellings in ``UNKNOWN_VALUES`` (case-insensitive).  Anything else
+    (``1``, ``"true"``, ``"positive"``, typos) raises :class:`CaseInputError`
+    instead of being dropped, so a result never silently omits an entered value.
+    """
+
+    node_states = _node_state_map(design)
+    observed = set(design.get("observed_evidence_nodes") or node_states)
+    problems = []
+    for node in sorted(set(observed_values) & observed):
+        try:
+            state = _normalize_state(observed_values[node])
+        except CaseInputError as exc:
+            problems.append(f"{node}: {exc}")
+            continue
+        if state != "unknown" and state not in node_states.get(node, []):
+            allowed = sorted(node_states.get(node, [])) + ["unknown"]
+            problems.append(f"{node}={observed_values[node]!r} is not one of {allowed}")
+    if problems:
+        raise CaseInputError("Invalid observation value(s): " + "; ".join(problems))
+
+
 _PRIOR_MARGINAL_CACHE: dict[str, tuple[float, dict[str, dict[str, float]]]] = {}
 _ACTIVE_DESIGN_CACHE: dict[tuple[tuple[str, float], ...], list[dict[str, Any]]] = {}
 
 
+_UNKNOWN_TOKENS = {str(item).strip().lower() for item in UNKNOWN_VALUES if item is not None}
+
+
 def _normalize_state(value: Any) -> str:
-    if value in UNKNOWN_VALUES:
+    if value is None:
         return "unknown"
     if isinstance(value, bool):
         return "yes" if value else "no"
-    return str(value).strip().lower()
+    if not isinstance(value, str):
+        raise CaseInputError(
+            f"Observation values must be strings, booleans or None; got {type(value).__name__} {value!r}"
+        )
+    state = value.strip().lower()
+    return "unknown" if state in _UNKNOWN_TOKENS else state
 
 
 def _clamp_probability(value: float, eps: float = 1e-12) -> float:
@@ -368,6 +408,8 @@ def disableable_policy_rule_ids(design: dict[str, Any]) -> list[str]:
 
 
 def _check_disabled_policy_rules(design: dict[str, Any], disabled: Iterable[str]) -> frozenset[str]:
+    if isinstance(disabled, (str, bytes)):
+        raise TypeError("disabled_policy_rules must be a list of rule IDs, not a single string")
     requested = frozenset(str(item) for item in disabled)
     allowed = set(disableable_policy_rule_ids(design))
     unknown = sorted(requested - allowed)
@@ -728,6 +770,8 @@ def _direct_root_state_distribution(
             f"Direct root-state prior must specify exactly the root states; missing={missing}; extra={extra}"
         )
     probabilities = {str(state): float(value) for state, value in root_state_prior.items()}
+    if not all(math.isfinite(value) for value in probabilities.values()):
+        raise CpdInferenceError("Direct root-state prior probabilities must be finite numbers")
     if any(value < 0.0 or value > 1.0 for value in probabilities.values()):
         raise CpdInferenceError("Direct root-state prior probabilities must lie in [0, 1]")
     total = sum(probabilities.values())
@@ -1011,6 +1055,7 @@ def infer_cpd_native_family(
     """
 
     disabled_rule_ids = _check_disabled_policy_rules(design, disabled_policy_rules)
+    validate_case_values(design, observed_values)
 
     if validate_design:
         validate_cpd_native_design(design)
@@ -1130,6 +1175,7 @@ def infer_cpd_native_family(
     profile_spec = design.get("prior_profile_spec") or {}
     reference_state = str(profile_spec.get("reference_state", "none"))
     state_bayes_factors: dict[str, float] = {}
+    bayes_factor_unavailable: dict[str, str] = {}
     if root_node in prior_marginals and root_node in posterior_marginals:
         prior_root = prior_marginals[root_node]
         posterior_root = posterior_marginals[root_node]
@@ -1145,6 +1191,12 @@ def infer_cpd_native_family(
                     prior_odds = state_prior / ref_prior
                     posterior_odds = state_post / ref_post
                     state_bayes_factors[state] = posterior_odds / prior_odds
+                elif state_prior <= 0.0:
+                    bayes_factor_unavailable[state] = "state has zero prior probability (prior odds are 0)"
+                elif ref_prior <= 0.0:
+                    bayes_factor_unavailable[state] = f"reference state {reference_state!r} has zero prior probability"
+                else:
+                    bayes_factor_unavailable[state] = f"reference state {reference_state!r} has zero posterior probability"
 
     return CpdFamilyResult(
         design_id=str(design.get("cpd_design_id", design.get("design_id", ""))),
@@ -1159,6 +1211,7 @@ def infer_cpd_native_family(
         state_bayes_factors_vs_reference=state_bayes_factors,
         prior_provenance=dict(prior_provenance or {}),
         disabled_policy_rules=sorted(disabled_rule_ids),
+        bayes_factor_unavailable=bayes_factor_unavailable,
     )
 
 

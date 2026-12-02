@@ -590,6 +590,29 @@ def main() -> int:
             print(f"  - {v}", file=sys.stderr)
         return 1
 
+    # Evidence rules may only refer to accepted raw observations; a rule that
+    # names any other node could never act on a case.
+    rule_violations = []
+    accepted = set(obs)
+    for rule in rules:
+        referenced = []
+        for key in ("node", "aggregate_node", "inner_node", "outer_node"):
+            if rule.get(key):
+                referenced.append(rule[key])
+        for key in ("nodes", "specific_nodes", "cluster_nodes"):
+            referenced.extend(rule.get(key, []) or [])
+        for node in referenced:
+            if node not in accepted:
+                rule_violations.append(
+                    f"rule {rule.get('rule_id') or rule.get('rule_type')!r} references {node!r}, "
+                    "which is not an accepted raw observation"
+                )
+    if rule_violations:
+        print("FAIL: evidence-rule violations:", file=sys.stderr)
+        for v in rule_violations:
+            print(f"  - {v}", file=sys.stderr)
+        return 1
+
     # Build runtime
     runtime = build_runtime(nodes, cpds, obs, rules, manifest, args.family)
 
