@@ -115,8 +115,9 @@ Releases:
 
 Zenodo archive:
 
-- v0.3.0: https://doi.org/10.5281/zenodo.22194098
-- Later versions are listed on the same Zenodo record under "Versions".
+- v0.3.2 (current): https://doi.org/10.5281/zenodo.24740313
+- v0.3.0 (originally submitted version): https://doi.org/10.5281/zenodo.22194098
+- All versions: https://doi.org/10.5281/zenodo.22194097
 
 ## License
 
